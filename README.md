@@ -1,148 +1,91 @@
-# 吉北高校科技成果管理系统 - 前端项目
+# 吉北高校科技成果管理系统前端
 
-## 项目简介
+> 基于 Vue 2 与 Element UI 的科研成果管理前端，覆盖项目、成果、专家、系统管理与数据可视化。
 
-吉北高校科技成果管理系统是一套基于 Vue.js 和 Element UI 构建的后台管理系统前端解决方案，本仓库为其前端实现部分。系统提供了丰富的组件和功能模块，可快速搭建企业级中后台管理系统，适用于各类管理平台、CMS、OA 等业务场景。
+<p align="center">
+  <a href="ruoyi-ui/package.json"><img src="https://img.shields.io/badge/Vue-2.6.12-42B883?style=flat-square&amp;logo=vue.js&amp;logoColor=ffffff" alt="Vue 2.6.12"></a>
+  <a href="ruoyi-ui/package.json"><img src="https://img.shields.io/badge/Element_UI-2.15.6-409EFF?style=flat-square&amp;logo=element&amp;logoColor=ffffff" alt="Element UI 2.15.6"></a>
+  <a href="ruoyi-ui/package.json"><img src="https://img.shields.io/badge/Node.js-%3E%3D8.9-339933?style=flat-square&amp;logo=node.js&amp;logoColor=ffffff" alt="Node.js 8.9+"></a>
+  <a href="ruoyi-ui/package.json"><img src="https://img.shields.io/badge/Vue_CLI-4.4.6-42B883?style=flat-square&amp;logo=vue.js&amp;logoColor=ffffff" alt="Vue CLI 4.4.6"></a>
+</p>
 
-## 技术栈
+<p align="center">
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#功能模块">功能模块</a> ·
+  <a href="#配置">配置</a> ·
+  <a href="#常见问题">常见问题</a>
+</p>
 
-- **核心框架**：Vue 2.6.12
-- **UI 组件库**：Element UI 2.15.6
-- **路由管理**：Vue Router 3.4.9
-- **状态管理**：Vuex 3.6.0
-- **HTTP 客户端**：Axios 0.24.0
-- **构建工具**：Vue CLI 4.4.6
-- **样式预处理**：Sass
-- **代码规范**：ESLint
-- **其他工具**：
-  - 图表：ECharts 5.6.0
-  - 富文本编辑器：Quill 1.3.7
-  - 拖拽组件：vuedraggable 2.24.3
-  - 树形选择器：@riophae/vue-treeselect 0.4.0
+## 简介
 
-## 环境要求
+吉北高校科技成果管理系统是一套基于 RuoYi-Vue 改造的后台管理前端，本仓库只包含 `ruoyi-ui/` 前端实现，不包含后端服务。系统围绕高校科研项目与成果管理场景，提供项目、论文、专利、附件、专家和系统权限等模块。
 
-- Node.js >= 8.9
-- npm >= 3.0.0 或 yarn
+登录与业务数据接口需要配套后端。前端通过 Axios 封装请求，使用 Vuex 管理用户与权限状态，并提供字典、代码生成、表单构建和系统监控等管理能力。
+
+## 功能模块
+
+| 模块 | 主要能力 |
+|---|---|
+| 成果看板 | 专家、科技成果与专利统计，图表和可视化展示 |
+| 项目管理 | 项目列表、模板、任务与操作日志 |
+| 成果管理 | 论文、专利、附件、草稿与审核流程 |
+| 专家管理 | 专家信息、注册与账号关联 |
+| 系统管理 | 用户、角色、菜单、字典、配置、通知与岗位 |
+| 工具与监控 | 代码生成、表单构建、服务、缓存、定时任务与日志监控 |
 
 ## 快速开始
 
-### 1. 克隆项目
+### 环境要求
+
+| 项目 | 要求 |
+|---|---|
+| Node.js | `>= 8.9` |
+| npm | `>= 3.0.0`，也可使用 Yarn |
+| 后端服务 | 登录与业务接口需要单独部署 |
+
+### 安装与启动
 
 ```bash
 git clone https://github.com/foorgange/jiebei-ruiyiui-web.git
 cd jiebei-ruiyiui-web/ruoyi-ui
-```
-
-### 2. 安装依赖
-
-```bash
-# 使用npm安装
 npm install
-
-# 解决npm下载速度慢的问题（推荐）
-npm install --registry=https://registry.npmmirror.com
-```
-
-> 建议不要直接使用 cnpm 安装依赖，可能会出现各种诡异的 bug
-
-### 3. 启动开发服务器
-
-```bash
 npm run dev
 ```
 
-启动成功后，浏览器访问 [http://localhost](http://localhost/) 即可查看项目（默认端口 80）。
+浏览器访问 `http://localhost:9202`。默认端口由 `vue.config.js` 配置。
 
-### 4. 构建生产版本
+### 构建
 
 ```bash
-# 构建测试环境
+# 测试环境
 npm run build:stage
 
-# 构建生产环境
+# 生产环境
 npm run build:prod
 ```
 
-构建完成后，生成的静态文件会存放在 `dist` 目录下。
+构建产物输出到 `dist/`，静态资源位于 `dist/static/`。
 
-## 项目结构
+## 配置
 
-```plaintext
-ruoyi-ui/
-├── public/                 # 静态资源
-│   ├── index.html          # HTML模板
-│   └── robots.txt          # 爬虫协议
-├── src/
-│   ├── api/                # API请求接口
-│   │   ├── login.js        # 登录相关接口
-│   │   ├── system/         # 系统管理相关接口
-│   │   ├── project/        # 项目管理相关接口
-│   │   └── ...
-│   ├── assets/             # 资源文件
-│   │   ├── icons/          # 图标资源
-│   │   ├── images/         # 图片资源
-│   │   └── styles/         # 全局样式
-│   ├── components/         # 公共组件
-│   │   └── RuoYi/          # 若依自定义组件
-│   ├── router/             # 路由配置
-│   ├── store/              # Vuex状态管理
-│   │   ├── index.js        # 状态管理入口
-│   │   └── modules/        # 状态模块
-│   ├── utils/              # 工具函数
-│   │   ├── request.js      # HTTP请求封装
-│   │   └── dict/           # 字典工具
-│   ├── views/              # 页面视图
-│   │   ├── displayMaterials.vue  # 材料展示页面
-│   │   ├── displayReport.vue     # 报告展示页面
-│   │   └── ...
-│   ├── App.vue             # 根组件
-│   └── main.js             # 入口文件
-├── .gitignore              # Git忽略文件配置
-├── package.json            # 项目依赖配置
-├── README.md               # 项目说明
-└── vue.config.js           # Vue CLI配置
+### API 地址
+
+Vue CLI 会加载 `.env`、`.env.[mode]` 及对应的 `.env.[mode].local` 文件。本机地址建议放在被 `.gitignore` 忽略的 `.env.*.local` 中，不要提交真实服务器信息。
+
+```env
+# ruoyi-ui/.env.development.local
+VUE_APP_BASE_API=/dev-api
 ```
 
-## 核心功能模块
+测试与生产环境分别使用 `.env.staging.local`、`.env.production.local`，按部署环境设置 `VUE_APP_BASE_API`。默认基础路径分别为 `/stage-api`、`/prod-api`。
 
-### 1. 系统管理
-
-- 用户管理：用户信息维护、权限分配
-- 角色管理：角色定义、权限配置
-- 菜单管理：系统菜单配置、路由管理
-- 字典管理：数据字典维护，支持下拉选择等场景
-
-### 2. 项目管理
-
-- 项目列表：项目信息展示、搜索、筛选
-- 项目操作日志：记录项目相关操作
-- 模板管理：项目模板维护，支持私有模板
-- 任务管理：项目任务分配与跟踪
-
-### 3. 内容管理
-
-- 论文库管理：论文信息维护、删除等操作
-- 专利管理：专利数据查询与管理
-- 附件管理：各类文件的上传、下载、管理
-
-### 4. 工具模块
-
-- 代码生成：根据数据库表结构自动生成前后端代码
-- 表单构建：可视化表单设计工具，支持拖拽操作
-- 系统监控：服务器状态监控
-
-## 自定义配置
-
-### 1. 代理配置
-
-在 vue.config.js 中可配置 API 代理，默认配置如下：
+开发环境代理在 `vue.config.js` 中配置，默认将请求转发到 `http://localhost:8090`：
 
 ```javascript
 devServer: {
   proxy: {
     [process.env.VUE_APP_BASE_API]: {
-      target: `http://localhost:8090`,
+      target: 'http://localhost:8090',
       changeOrigin: true,
       pathRewrite: {
         ['^' + process.env.VUE_APP_BASE_API]: ''
@@ -152,70 +95,76 @@ devServer: {
 }
 ```
 
-可根据实际后端服务地址修改 `target` 值。
+后端地址不同时，修改 `target` 或本机 `.env.development.local`。
 
-### 2. 端口配置
+### 端口
 
-默认端口为 80，可通过以下方式修改：
+默认端口为 `9202`，可通过命令行覆盖：
 
 ```bash
-# 命令行方式
-npm run dev --port=8080
+npm run dev -- --port 8080
 ```
 
-或修改 vue.config.js 中的 port 配置：
+也可以在 `vue.config.js` 中修改 `port`。
 
-```javascript
-const port = process.env.port || process.env.npm_config_port || 8080
+### 静态资源路径
+
+`publicPath` 默认为 `/`。部署到子路径时，按部署地址修改 `vue.config.js` 中的 `publicPath`。
+
+## 项目结构
+
+```text
+ruoyi-ui/
+├── public/                 # HTML 模板与静态资源
+├── src/
+│   ├── api/                # 登录、系统、项目、成果与专家接口
+│   ├── assets/             # 图片、图标与全局样式
+│   ├── components/         # 公共组件与若依扩展
+│   ├── router/             # 路由配置
+│   ├── store/              # Vuex 状态与权限
+│   ├── utils/              # 请求封装、字典与工具函数
+│   └── views/              # 业务页面与监控页面
+├── .env.development        # 开发环境基础配置
+├── .env.production         # 生产环境基础配置
+├── .env.staging            # 测试环境基础配置
+├── package.json            # 依赖与脚本
+└── vue.config.js           # 开发服务器与构建配置
 ```
 
-### 3. 静态资源路径
+## 开发约定
 
-生产环境部署时，可修改 vue.config.js 中的 `publicPath` 配置：
+### 字典
+
+在组件中声明需要使用的字典：
 
 ```javascript
-publicPath: process.env.NODE_ENV === "production" ? "/your-base-path/" : "/",
+export default {
+  dicts: ['dict_type_1', 'dict_type_2']
+}
 ```
 
-## 字典使用说明
+在模板中通过字典标签或下拉选项显示：
 
-系统提供了完善的字典功能，方便在前端页面中使用统一的数据字典：
+```html
+{{ dict.label.dict_type_1[value] }}
 
-1. **在组件中定义需要使用的字典**
+<el-select v-model="value">
+  <el-option
+    v-for="item in dict.type.dict_type_1"
+    :key="item.value"
+    :label="item.label"
+    :value="item.value"
+  />
+</el-select>
+```
 
-   ```javascript
-   export default {
-     dicts: ['dict_type_1', 'dict_type_2'],
-     // ...
-   }
-   ```
+### 请求封装
 
-2. **在模板中使用**
-
-   ```html
-   <!-- 直接显示标签 -->
-   {{ dict.label.dict_type_1[value] }}
-
-   <!-- 下拉选择框 -->
-   <el-select v-model="value">
-     <el-option
-       v-for="item in dict.type.dict_type_1"
-       :key="item.value"
-       :label="item.label"
-       :value="item.value"
-     ></el-option>
-   </el-select>
-   ```
-
-## API 请求封装
-
-系统对 Axios 进行了封装，统一处理请求、响应和错误：
+业务接口统一使用 `@/utils/request`：
 
 ```javascript
-// 导入请求工具
 import request from '@/utils/request'
 
-// 定义API方法
 export function getList(query) {
   return request({
     url: '/api/list',
@@ -228,26 +177,20 @@ export function saveData(data) {
   return request({
     url: '/api/data',
     method: 'post',
-    data: data
+    data
   })
 }
 ```
 
 ## 常见问题
 
-1. **安装依赖时报错**
+| 现象 | 处理方式 |
+|---|---|
+| 安装依赖失败 | 清理 `node_modules` 后重新执行 `npm install`；必要时更换 npm 源 |
+| 无法访问后端接口 | 检查本机 `.env.*.local`、`vue.config.js` 代理目标和后端服务状态 |
+| 默认端口被占用 | 使用 `npm run dev -- --port 8080` 或其他空闲端口 |
+| 生产构建后样式异常 | 检查全局样式污染、`publicPath` 与浏览器缓存 |
 
-   尝试删除 `node_modules` 目录和 `package-lock.json` 文件，然后重新安装：
+## 许可证
 
-   ```bash
-   rm -rf node_modules package-lock.json
-   npm install --registry=https://registry.npmmirror.com
-   ```
-
-2. **启动服务后无法访问后端接口**
-
-   检查 vue.config.js 中的代理配置是否正确，确保后端服务已启动且地址正确。
-
-3. **构建生产版本后样式错乱**
-
-   检查是否有全局样式污染，或尝试清除浏览器缓存。
+本仓库未提供独立 `LICENSE` 文件，GitHub 未识别仓库级许可证。`ruoyi-ui/package.json` 声明 MIT，项目基于 [RuoYi-Vue](https://gitee.com/y_project/RuoYi-Vue) 改造；再分发时请保留上游许可并确认实际授权范围。

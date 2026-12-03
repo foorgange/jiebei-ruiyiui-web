@@ -19,5 +19,11 @@ selenium-debug.log
 *.sln
 *.local
 
+# Local environment overrides
+.env.*.local
+
+# Build archives
+dist.zip
+
 package-lock.json
 yarn.lock
