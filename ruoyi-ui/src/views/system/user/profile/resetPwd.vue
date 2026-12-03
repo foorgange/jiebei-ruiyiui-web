@@ -13,7 +13,7 @@
       <el-button type="primary" size="mini" @click="submit">保存</el-button>
       <el-button type="danger" size="mini" @click="close">关闭</el-button>
     </el-form-item>
-    <el-dialog :visible.sync="isDisplay" title="密码修改成功请重新登录！"width="35%">
+    <el-dialog :visible.sync="isDisplay" title="密码修改成功请重新登录！" width="35%">
       密码修改成功请重新登录
       <el-button type="primary" @click="goToLogin" class="change">重新登录</el-button>
     </el-dialog>
@@ -24,10 +24,9 @@
 
 <script>
 import { updateUserPwd } from "@/api/system/user";
-import {setToken} from "@/utils/auth";
-import {encrypt} from "@/utils/jsencrypt";
-import {getPublicKey} from "@/api/login";
-import redirect from "@/views/redirect.vue";
+import { clearResetToken, getResetToken, setToken } from "@/utils/auth";
+import { encrypt } from "@/utils/jsencrypt";
+import { getPublicKey } from "@/api/login";
 
 export default {
   data() {
@@ -57,9 +56,9 @@ export default {
           {
             trigger: "blur",
             validator:(rule, value, callback) => {
-              let passwordReg =  /^(?![a-zA-Z]+$)(?![A-Z0-9]+$)(?![A-Z\W_!@#$%^&*`~()-+=]+$)(?![a-z0-9]+$)(?![a-z\W_!@#$%^&*`~()-+=]+$)(?![0-9\W_!@#$%^&*`~()-+=]+$)[a-zA-Z0-9\W_!@#$%^&*`~()-+=]{8,20}$/
-              let valid = passwordReg.test(this.user.newPassword.trim())
-              if (valid != true) {
+              const passwordReg = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,20}$/
+              const valid = passwordReg.test(value)
+              if (!valid) {
                 callback(new Error("新密码必须包含大小写字母，符号，数字"));
               } else {
                 callback();
@@ -86,28 +85,34 @@ export default {
     //       })
     //   })
     // },
-submit() {
-      this.$refs["form"].validate(valid => {
-        if (valid) {
-          var token=localStorage.getItem('reset_token')
-          console.log(token)
-          setToken(token)
-          getPublicKey().then(res=>{
-            let publicKey = res.publicKey
-            console.log("res.publicKey",res.publicKey)
-            const oldPassword = encrypt(this.user.oldPassword, publicKey)
-            const newPassword = encrypt(this.user.newPassword, publicKey)
-            updateUserPwd(oldPassword, newPassword).then(
-              response => {
-                this.$modal.msgSuccess("修改成功");
-                this.isDisplay = true;
-                this.loading = false;
-              }
-            );
-          })        }
-      });
+    async submit() {
+      const valid = await new Promise(resolve => this.$refs["form"].validate(resolve))
+      if (!valid) {
+        return
+      }
+
+      const resetToken = getResetToken()
+      if (resetToken) {
+        setToken(resetToken)
+      }
+
+      try {
+        const res = await getPublicKey()
+        const oldPassword = encrypt(this.user.oldPassword, res.publicKey)
+        const newPassword = encrypt(this.user.newPassword, res.publicKey)
+        await updateUserPwd(oldPassword, newPassword)
+        clearResetToken()
+        this.user.oldPassword = undefined
+        this.user.newPassword = undefined
+        this.user.confirmPassword = undefined
+        this.$modal.msgSuccess("修改成功")
+        this.isDisplay = true
+      } catch (error) {
+        this.$message.error('密码修改失败，请重试')
+      }
     },
     goToLogin() {
+      clearResetToken()
       setToken("")
       //重新登录
       this.$router.push('/login');

@@ -25,5 +25,4 @@ selenium-debug.log
 # Build archives
 dist.zip
 
-package-lock.json
 yarn.lock

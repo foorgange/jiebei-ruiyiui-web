@@ -230,7 +230,7 @@ export default {
     },
 
     cancel() {
-      console.log("取消操作");
+      this.$router.go(-1);
     },
   },
 };

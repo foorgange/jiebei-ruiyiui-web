@@ -353,22 +353,13 @@
 </template>
 
 <script>
-import {getToken} from "@/utils/auth";
 import {
-  listTecachievement,
-  addTecachievement,
-  updateTecachievement,
-  uploadFile,
   updateTecStatus,
   getTecachievement
 } from "@/api/tec/tecachievement";
-import {MessageBox, Message} from 'element-ui';
-import {uploadImg} from '@/api/tec/tecachievement';
-import {adduploadImg} from '@/api/tec/tecachievement';
-import {addTecteam} from "@/api/tec/tecteam";
-import row from "element-ui/packages/row";
-import {addTecpi, getTecpi, listTecpi, updateTecpi} from "@/api/tec/tecpi";
-import {addtecrejection} from "@/api/tec/tecrejection";
+import { getTecpi, listTecpi } from "@/api/tec/tecpi";
+import { addtecrejection } from "@/api/tec/tecrejection";
+import { getAchievementId, getImageUrls, normalizeAchievement } from '@/utils/achievement';
 
 
 export default {
@@ -457,67 +448,34 @@ export default {
   },
 
   created() {
-    this.currentPage = this.$route.query.page || 1; // 如果没有传递页面参数，默认页码为1
-    console.log("Current Page:", this.currentPage);
+    const query = this.$route.query || {}
+    this.currentPage = query.page || 1
   },
   async mounted() {
-    // 从URL中获取achievementid
-    const achievementIdFromUrl = this.$route.query.achievementid;
-    const response = await getTecachievement(achievementIdFromUrl)
-    localStorage.setItem('csData', JSON.stringify(response.data))
-    const data = JSON.parse(localStorage.getItem('csData'))
-    console.log('mounted--->data---->', data)
+    const achievementid = getAchievementId(this.$route)
+    if (achievementid === null) {
+      this.loading = false
+      this.$message.error('缺少成果编号，无法加载审核信息')
+      return
+    }
 
-    this.$set(this.form, 'achievementid', achievementIdFromUrl)
-    this.$set(this.form, 'achievementname', data.achievementname)
-    this.$set(this.form, 'field', data.field.split(','))
-    console.log("AAAA",typeof this.form.field)
-    // this.form.field  = JSON.parse(`[${this.form.field.join(',')}]`)
-    console.log("AAAA", this.form)
-    if (data.tecTeamList !== undefined) {
-      this.tecTeamList = data.tecTeamList;
-    }
-    if (data.tecVerticaltopicList !== undefined) {
-      this.tecVerticaltopicList = data.tecVerticaltopicList;
-    }
-    this.$set(this.form, 'college', data.college)
-    this.$set(this.form, 'way', data.way.split(','))
-    this.$set(this.form, 'typesresults', data.typesresults.split(','))
-    if (data.technologylevel != null) {
-      this.$set(this.form, 'technologylevel', data.technologylevel + '')
-    }
-    if (data.advancementleve != null) {
-      this.$set(this.form, 'advancementleve', data.advancementleve + '')
-    }
-    this.$set(this.form, 'introduction', data.introduction)
-    this.$set(this.form, 'intellectualproperty', data.intellectualproperty)
-    this.$set(this.form, 'contactname', data.contactname)
-    this.$set(this.form, 'email', data.email)
-    this.$set(this.form, 'staffid', data.staffid)
-    this.$set(this.form, 'phone', data.phone)
-    this.$set(this.form, 'address', data.address)
-    this.$set(this.form, 'award', data.award)
-    this.$set(this.form, 'benefit', data.benefit)
-    this.$set(this.form, 'background', data.background)
-    this.$set(this.form, 'piId', data.piId)
-    this.$set(this.form, 'teamId', data.teamId)
-
-    this.$set(this.form, 'introductionImg', data.introductionImg)
-    // console.log('introductionImg', data.introductionImg)
-
-    if (data.introductionImg !== null) {
-      this.imgList = data.introductionImg.split(',');
-      for (var i = 0; i < this.imgList.length; i++) {
-        this.imgList[i] = process.env.VUE_APP_BASE_API + '/profile' + this.imgList[i];
+    this.form.achievementid = achievementid
+    try {
+      const response = await getTecachievement(achievementid)
+      const data = normalizeAchievement(response.data)
+      this.form = { ...this.form, ...data }
+      this.tecTeamList = data.tecTeamList
+      this.tecVerticaltopicList = data.tecVerticaltopicList
+      this.imgList = getImageUrls(data.introductionImg, process.env.VUE_APP_BASE_API)
+      this.achievementStatus = data.status
+      if (data.piId) {
+        this.getCollage(data.piId)
       }
-      console.log('this.imgList--->', this.imgList);
+    } catch (error) {
+      this.$message.error('成果信息加载失败，请刷新后重试')
+    } finally {
+      this.loading = false
     }
-
-    if (this.form.piId) {
-      this.getCollage(this.form.piId);
-    }
-    //获取状态码
-    this.getTecachievementStatus(achievementIdFromUrl)
   },
   methods: {
     //表头样式
@@ -563,18 +521,13 @@ export default {
     handleSuccess() {
       console.log('文件上传成功！')
     },
-    //获取成果的状态，
-    getTecachievementStatus(achievementid) {
-      this.achievementid = this.form.achievementid
-      getTecachievement(this.form.achievementid).then(response => {
-        this.achievementStatus = response.data.status
-        console.log(response.data.status)
-      })
-    },
     getCollage(piId) {
       getTecpi(piId).then(response => {
-        this.tecpList = response.data
-        this.getSelectOne(this.tecpList.piCollege)
+        const pi = response.data || {}
+        this.tecpList = pi
+        if (pi.piCollege) {
+          this.getSelectOne(pi.piCollege)
+        }
       })
     },
 
@@ -668,22 +621,33 @@ export default {
     },
 
     /** 处理审核操作 */
-    handleAudit(action) {
-      this.$refs["form"].validate(async valid => {
-        if (valid) {
-          console.log('handleAudit---->', this.form),
-            this.dialogFormVisible = false //设置关闭弹窗
-          if (this.form.achievementid != null) {
-            updateTecStatus(this.form.achievementid, action).then(response => {
-              //传递驳回信息
-              this.rejection.achievementId = this.form.achievementid //为achievementid赋值
-              addtecrejection(this.rejection)
-              console.log('handleAudit---response--->', response)
-              this.$router.push('tec/toBeAudited')
-            })
-          }
+    async handleAudit(action) {
+      const achievementid = this.form.achievementid
+      if (achievementid === undefined || achievementid === null || achievementid === '') {
+        this.$message.error('缺少成果编号，无法提交审核')
+        return
+      }
+
+      const isReject = action === 2
+      const rejectionInfo = (this.rejection.rejectionInfo || '').trim()
+      if (isReject && !rejectionInfo) {
+        this.$message.error('请输入驳回原因')
+        return
+      }
+
+      try {
+        await updateTecStatus(achievementid, action)
+        if (isReject) {
+          await addtecrejection({
+            achievementId: achievementid,
+            rejectionInfo
+          })
         }
-      });
+        this.dialogFormVisible = false
+        this.$router.push('/tec/toBeAudited')
+      } catch (error) {
+        this.$message.error('审核保存失败，请重试')
+      }
     },
 
     back() {

@@ -35,7 +35,7 @@
           <img :src="codeUrl" @click="getCode" class="login-code-img"/>
         </div>
       </el-form-item>
-      <el-checkbox v-model="loginForm.rememberMe" style="margin:0px 0px 25px 0px;">记住密码</el-checkbox>
+      <el-checkbox v-model="loginForm.rememberMe" style="margin:0px 0px 25px 0px;">记住账号</el-checkbox>
       <el-form-item style="width:100%;">
         <el-button
           :loading="loading"
@@ -51,7 +51,7 @@
 <!--          <router-link class="link-type" :to="'/register'">立即注册</router-link>-->
 <!--        </div>-->
       </el-form-item>
-          <el-dialog :visible.sync="isDisplay" title="密码强度较弱，建议立即修改密码！"width="35%">
+          <el-dialog :visible.sync="isDisplay" title="密码强度较弱，建议立即修改密码！" width="35%">
             密码强度较弱，建议立即修改密码！
             <el-button type="primary" @click="goToResetPassword" class="change">去修改</el-button>
           </el-dialog>
@@ -66,16 +66,13 @@
 <script>
 import { getCodeImg } from "@/api/login";
 import Cookies from "js-cookie";
-import { encrypt } from '@/utils/jsencrypt'
-import { setToken } from '@/utils/auth'
-import res from "@/store/getters";
+import { clearResetToken, setResetToken, setToken } from '@/utils/auth'
 
 export default {
   name: "Login",
   data() {
     return {
       codeUrl: "",
-      cookiePassword: "",
       isDisplay:false,
       loginForm: {
         username: "",
@@ -117,12 +114,7 @@ export default {
   },
   mounted() {
     // 先清除token，防止回退后能直接登录，从而绕过强制重置密码的逻辑
-    setToken('');
-    // 获取当前链接的参数
-    const params = this.$route.query;
-    this.resetForm.sign = params.sign;
-    this.resetForm.username = params.username;
-    this.token = params.token;
+    setToken('')
   },
   methods: {
     getCode() {
@@ -135,44 +127,42 @@ export default {
       });
     },
     getCookie() {
-      const username = Cookies.get("username");
-      const password = Cookies.get("password");
-      const rememberMe = Cookies.get('rememberMe')
+      const username = Cookies.get("username")
+      const rememberMe = Cookies.get('rememberMe') === 'true'
       this.loginForm = {
-        username: username === undefined ? this.loginForm.username : username,
-        password: password === undefined ? this.loginForm.password : password,
-        rememberMe: rememberMe === undefined ? false : Boolean(rememberMe)
-      };
+        ...this.loginForm,
+        username: username || '',
+        password: '',
+        rememberMe
+      }
     },
 
     handleLogin() {
       this.$refs.loginForm.validate(valid => {
         if (valid) {
           this.loading = true;
+          clearResetToken()
+          Cookies.remove("password")
           if (this.loginForm.rememberMe) {
             Cookies.set("username", this.loginForm.username, { expires: 30 });
-            Cookies.set("password", encrypt(this.loginForm.password), { expires: 30 });
-            Cookies.set('rememberMe', this.loginForm.rememberMe, { expires: 30 });
+            Cookies.set('rememberMe', 'true', { expires: 30 });
           } else {
             Cookies.remove("username");
-            Cookies.remove("password");
             Cookies.remove('rememberMe');
           }
           this.$store.dispatch("Login", this.loginForm).then((resparam) => {
-            localStorage.setItem("reset_token", resparam.token);
             if (resparam.passwordMsg) {
+              setResetToken(resparam.token)
               setToken("")
               this.isDisplay = true;
               this.loading = false;
-            }else{
-          // 修改这里，直接跳转到 /PatentScreen
-          this.$router.push({ path: '/PatentScreenbackup' }).catch(()=>{});
+            } else {
+              this.$router.push({ path: '/PatentScreenbackup' }).catch(() => {});
             }
           }).catch(() => {
             this.loading = false;
             if (this.captchaOnOff) {
               this.getCode();
-              console.log('弹出错误')
             }
           });
         }

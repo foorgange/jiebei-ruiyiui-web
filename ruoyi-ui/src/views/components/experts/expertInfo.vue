@@ -153,13 +153,13 @@
         </el-col>
       </el-row>
       <el-form-item label="工程业绩" prop="workPerformance">
-        <div v-html="form.workPerformance!==null?form.workPerformance.replace(/\n|\r\n/g, '<br>'):'无内容'" class="el-textarea__inner"></div>
+        <div class="el-textarea__inner pre-wrap">{{ form.workPerformance || '无内容' }}</div>
       </el-form-item>
       <el-form-item label="工作简历" prop="workResume">
-        <div v-html="form.workResume!==null?form.workResume.replace(/\n|\r\n/g, '<br>'):'无内容'" class="el-textarea__inner"></div>
+        <div class="el-textarea__inner pre-wrap">{{ form.workResume || '无内容' }}</div>
       </el-form-item>
       <el-form-item label="主要著作" prop="mainProperty">
-        <div v-html="form.mainProperty!==null?form.mainProperty.replace(/\n|\r\n/g, '<br>'):'无内容'" class="el-textarea__inner"></div>
+        <div class="el-textarea__inner pre-wrap">{{ form.mainProperty || '无内容' }}</div>
       </el-form-item>
     </el-form>
 
@@ -556,5 +556,7 @@ export default {
 </script>
 
 <style scoped>
-
+.pre-wrap {
+  white-space: pre-wrap;
+}
 </style>

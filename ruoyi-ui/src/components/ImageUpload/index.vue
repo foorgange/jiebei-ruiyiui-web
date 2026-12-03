@@ -43,6 +43,7 @@
 
 <script>
 import { getToken } from "@/utils/auth";
+import { isAllowedExtension } from "@/utils/validate";
 
 export default {
   props: {
@@ -130,26 +131,11 @@ export default {
     },
     // 上传前loading加载
     handleBeforeUpload(file) {
-      let isImg = false;
-      if (this.fileType.length) {
-        let fileExtension = "";
-        if (file.name.lastIndexOf(".") > -1) {
-          fileExtension = file.name.slice(file.name.lastIndexOf(".") + 1);
-        }
-        isImg = this.fileType.some(type => {
-          if (file.type.indexOf(type) > -1) return true;
-          if (fileExtension && fileExtension.indexOf(type) > -1) return true;
-          return false;
-        });
-      } else {
-        isImg = file.type.indexOf("image") > -1;
-      }
-
-      if (!isImg) {
+      if (!isAllowedExtension(file.name, this.fileType)) {
         this.$message.error(
           `文件格式不正确, 请上传${this.fileType.join("/")}图片格式文件!`
-        );
-        return false;
+        )
+        return false
       }
       if (this.fileSize) {
         const isLt = file.size / 1024 / 1024 < this.fileSize;
@@ -163,6 +149,7 @@ export default {
         text: "上传中",
         background: "rgba(0, 0, 0, 0.7)",
       });
+      return true
     },
     // 文件个数超出
     handleExceed() {

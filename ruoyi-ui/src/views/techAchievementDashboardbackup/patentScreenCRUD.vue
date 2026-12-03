@@ -77,7 +77,7 @@
 
         <!-- 新增弹窗 -->
         <el-dialog title="新增专利分类" :visible.sync="isAddPatentDialogVisible" width="30%">
-          <el-form :model="newPatentForm" ref="addPatentFormRef" :rules="patentFormRules" label-width="100px">
+          <el-form :model="newPatentForm" ref="addPatentFormRef" :rules="patentClassFormRules" label-width="100px">
             <el-form-item label="专利名称" prop="patentName">
               <el-input v-model="newPatentForm.patentName" placeholder="请输入专利名称"></el-input>
             </el-form-item>
@@ -380,9 +380,7 @@
 </template>
 
 <script>
-import { ref } from 'vue';
 import { getPatentStatistics, addPatentData, insertPatentClass, deletePatentClass, getPatentClass, updatePatentClassInfo, updatePatentFields, getPatentCountsByYear, getPatentList, updatePatentField, updatePatent } from '@/api/tec/patentScreen';
-import { deletePatent } from '../../api/tec/patentScreen';
 export default {
   data() {
     return {
@@ -425,7 +423,7 @@ export default {
         collaborator: '',
         operationType: ''
       },
-      patentFormRules: {
+      patentClassFormRules: {
         patentName: [{ required: true, message: '请输入专利名称', trigger: 'blur' }],
         collaborator: [{ required: true, message: '请输入合作方名称', trigger: 'blur' }],
         operationType: [{ required: true, message: '请输入运营类型', trigger: 'blur' }]
@@ -438,7 +436,6 @@ export default {
         collaborator: '',
         operationType: ''
       },
-      patentClassData: [],
       editData: {
         name: "", // 名称
         count: null, // 数量
@@ -508,7 +505,6 @@ export default {
         { category: 'G类', count: '' },
         { category: 'H类', count: '' }
       ],
-      dialogVisible: false,
       editForm: {
         id: 1,
         name: '',
@@ -759,18 +755,6 @@ export default {
         id: id,
       };
       this.isDialogOpen = true;
-    },
-
-    closeDialog() {
-      console.log("Closing dialog...");
-      try {
-        if (this.$refs.form) {
-          this.$refs.form.resetFields(); // 确保 form 存在后再调用 resetFields
-        }
-      } catch (error) {
-        console.error("Error resetting form fields:", error);
-      }
-      this.isDialogOpen = false; // 关闭弹窗
     },
 
     async handleConfirm() {
@@ -1049,10 +1033,6 @@ export default {
       this.$nextTick(() => {
         this.$refs.annualForm.resetFields();
       });
-    },
-
-    closeDialog() {
-      this.$refs.annualForm.resetFields();
     },
 
 

@@ -13,7 +13,7 @@
       </el-form-item>
       <el-form-item label="所属学院" prop="college">
         <el-select v-model="queryParams.college" placeholder="请选择所属学院" clearable size="small" class="w1">
-          <el-option label="请选择所属学院"
+          <el-option
                      v-for="dict in dict.type.school_xy"
                      :key="dict.value"
                      :label="dict.label"
@@ -150,7 +150,6 @@
 <script>
 import {
   listTecachievement,
-  getTecachievement,
   delTecachievement,
   addTecachievement,
   updateTecachievement,
@@ -315,14 +314,10 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      getTecachievement(row.achievementid).then(response => {
-        this.form = response.data;
-        this.title = "修改科技成果增删改查";
-        this.$router.push({
-          path:'/cs',
-          query:response.data
-        });
-        localStorage.setItem('csData', JSON.stringify(response.data))
+      this.title = "修改科技成果增删改查";
+      this.$router.push({
+        path: '/cs',
+        query: { achievementid: row.achievementid }
       });
     },
     /** 提交按钮 */

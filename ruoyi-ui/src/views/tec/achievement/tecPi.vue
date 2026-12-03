@@ -245,6 +245,8 @@
         <el-upload
           :action="uploadUrl"
           :ref="upload"
+          :auto-upload="false"
+          :before-upload="beforeUpload"
           :on-remove="pihandleRemove"
           :on-change="pihandleChange"
           :on-success="handleSuccess"
@@ -273,9 +275,9 @@
 
 <script>
 import { listTecpi, getTecpi, delTecpi, addTecpi, updateTecpi, exportTecpi } from "@/api/tec/tecpi";
-import {getTecAchiListByPiId, uploadFiles} from "@/api/tec/tecachievement";
-import current from "element-ui/packages/table/src/store/current";
+import { uploadFiles } from "@/api/tec/tecachievement";
 import {getToken} from "@/utils/auth";
+import { isAllowedExtension } from '@/utils/validate';
 
 export default {
   piName: "Tecpi",
@@ -401,6 +403,18 @@ export default {
 
     handleSuccess() {
       console.log('文件上传成功！')
+    },
+
+    beforeUpload(file) {
+      if (!isAllowedExtension(file.name, ['jpg', 'jpeg', 'png'])) {
+        this.$message.error('上传的图片只能是 jpg、jpeg 和 png 格式')
+        return false
+      }
+      if (file.size === 0) {
+        this.$message.error('文件不能为空')
+        return false
+      }
+      return true
     },
 
     pihandleChange(pifile, pifileList) {

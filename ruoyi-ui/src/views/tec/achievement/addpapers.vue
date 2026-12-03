@@ -110,11 +110,22 @@ export default {
         // 提交表单
         // 提交表单
         async handleSubmit() {
+            const paperTitle = (this.form.paperTitle || '').trim()
+            const authors = (this.form.authors || []).map(author => (author || '').trim()).filter(Boolean)
+            if (!paperTitle) {
+                this.$message.warning('请输入论文题目')
+                return
+            }
+            if (!authors.length) {
+                this.$message.warning('请至少输入一位作者')
+                return
+            }
+
             try {
                 const payload = {};
 
-                if (this.form.paperTitle) payload.paper_title = this.form.paperTitle;
-                if (this.form.authors.some(a => a.trim())) payload.author = this.form.authors.filter(a => a.trim()).join(', ');
+                payload.paper_title = paperTitle;
+                payload.author = authors.join(', ');
                 if (this.form.supervisorName) payload.supervisor_name = this.form.supervisorName;
                 if (this.form.publicationVenue) payload.publication_venue = this.form.publicationVenue;
                 if (this.form.volumeIssuePages) payload.volume_issue_pages = this.form.volumeIssuePages;

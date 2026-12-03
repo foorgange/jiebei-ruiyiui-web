@@ -55,7 +55,7 @@
       <el-form-item label="成果学院" prop="college">
         <el-select v-model="tecachievementVO.college" @change="getSelectOne(tecachievementVO.college)"
                    placeholder="请选择成果学院" clearable size="small" class="w1">
-          <el-option label="请选择成果学院"
+          <el-option
                      v-for="dict in dict.type.school_xy"
                      :key="dict.value"
                      :label="dict.label"
@@ -154,7 +154,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5" >
-        <el-button type="primary" icon="el-icon-search"size="mini" @click="handleQuery">搜索
+        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -273,17 +273,13 @@
 <script>
 import {
   listTecachievement,
-  getTecachievement,
   delTecachievement,
   exportTaskWord,
-  getTecAchiListByPiId, getListByTecachievementVO, updateTecachievement, updateTecStatus,updateBatchTecStatus,
+  getTecAchiListByPiId, getListByTecachievementVO, updateTecStatus,updateBatchTecStatus,
 } from "@/api/tec/tecachievement";
 import {delTecteam} from "@/api/tec/tecteam";
 import {getDeptId} from "@/api/tec/user";
-import {listVerticaltopic} from "@/api/tec/verticaltopic";
-import current from "element-ui/packages/table/src/store/current";
-import {delTecpi, getTecpi, listTecpi} from "@/api/tec/tecpi";
-import log from "@/views/monitor/job/log.vue";
+import {getTecpi, listTecpi} from "@/api/tec/tecpi";
 
 export default {
   name: "Tecachievement",
@@ -560,8 +556,9 @@ export default {
         });
       }
       // 删除路由中的 page 参数
-      const { page, ...queryWithoutPage } = this.$route.query;
-      this.$router.replace({ query: queryWithoutPage });
+      const queryWithoutPage = { ...this.$route.query }
+      delete queryWithoutPage.page
+      this.$router.replace({ query: queryWithoutPage })
     },
 
     /** 查询科技成果增删改查列表 */
@@ -692,17 +689,10 @@ export default {
 
     /** 查看按钮操作 */
     handleShow(row) {
-      // 1. 拿到请求参数的achievementid
-      // 2. 根据拿到的achievementid调用getTecachievement方法获取数据
-      getTecachievement(row.achievementid).then(response => {
-        this.form = response.data;
-        this.title = "科技成果审核";
-        this.$router.push({
-          path: '/auditing',
-          query: { page: this.tecachievementVO.pageNum }
-        });
-        // console.log('handleShow--->',response.data)
-        localStorage.setItem('csData', JSON.stringify(response.data))
+      this.title = "科技成果审核";
+      this.$router.push({
+        path: '/auditing',
+        query: { achievementid: row.achievementid, page: this.tecachievementVO.pageNum }
       });
     },
     // 没有currentId传全部的，有传当前的

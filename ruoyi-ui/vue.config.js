@@ -41,12 +41,11 @@ module.exports = {
           ['^' + process.env.VUE_APP_BASE_API]: ''
         }
       }
-    },
-    disableHostCheck: true
+    }
   },
   configureWebpack: {
     name: name,
-    devtool: "source-map",
+    devtool: process.env.NODE_ENV === 'production' ? false : 'source-map',
     resolve: {
       alias: {
         '@': resolve('src')

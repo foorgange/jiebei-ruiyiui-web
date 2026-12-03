@@ -12,7 +12,7 @@
       </el-form-item>
       <el-form-item label="所属学院" prop="college">
         <el-select v-model="queryParams.college" placeholder="请选择所属学院" clearable size="small">
-          <el-option label="请选择所属学院"
+          <el-option
                      v-for="dict in dict.type.school_xy"
                      :key="dict.value"
                      :label="dict.label"
@@ -133,7 +133,6 @@
 <script>
 import {
   listTecachievement,
-  getTecachievement,
 } from "@/api/tec/tecachievement";
 import {getDeptId} from "@/api/tec/user";
 
@@ -289,15 +288,11 @@ export default {
     /** 审核按钮操作 */
     handleAudit(row) {
       this.reset();
-      console.log(this.deptId)
       if(this.deptId == 103){
-        getTecachievement(row.achievementid).then(response => {
-          this.form = response.data;
-          this.title = "科技成果审核";
-          this.$router.push({
-            path:'/auditing',
-          });
-          localStorage.setItem('csData', JSON.stringify(response.data))
+        this.title = "科技成果审核";
+        this.$router.push({
+          path: '/auditing',
+          query: { achievementid: row.achievementid }
         });
       } else{
         alert("不是管理员，没有权限")
@@ -307,15 +302,10 @@ export default {
     /** 审核按钮操作 */
     handleShow(row) {
       this.reset();
-      getTecachievement(row.achievementid).then(response => {
-        this.form = response.data;
-        this.title = "科技成果审核";
-
-        this.$router.push({
-          path:'/auditing',
-        });
-        // console.log('handleShow--->',response.data)
-        localStorage.setItem('csData', JSON.stringify(response.data))
+      this.title = "科技成果审核";
+      this.$router.push({
+        path: '/auditing',
+        query: { achievementid: row.achievementid }
       });
     },
 

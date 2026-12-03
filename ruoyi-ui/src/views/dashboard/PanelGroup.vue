@@ -1,7 +1,7 @@
 <template>
   <el-row :gutter="40" class="panel-group">
     <el-col :xs="24" :sm="12" :lg="6" class="card-panel-col" >
-      <div class="card-panel" @click="goto('/tec/cs')">
+      <div class="card-panel" @click="goto('/cs')">
         <div class="card-panel-icon-wrapper icon-message">
           <svg-icon icon-class="documentation" class-name="card-panel-icon" />
         </div>

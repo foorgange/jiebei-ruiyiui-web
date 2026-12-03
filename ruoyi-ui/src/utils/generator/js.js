@@ -1,6 +1,7 @@
 import { isArray } from 'util'
 import { exportDefault, titleCase } from '@/utils/index'
 import { trigger } from './config'
+import { parseRegExp } from '@/utils/validate'
 
 const units = {
   KB: '1024',
@@ -141,7 +142,8 @@ function buildRules(conf, ruleList) {
     if (conf.regList && isArray(conf.regList)) {
       conf.regList.forEach(item => {
         if (item.pattern) {
-          rules.push(`{ pattern: ${eval(item.pattern)}, message: '${item.message}', trigger: '${trigger[conf.tag]}' }`)
+          const { source, flags } = parseRegExp(item.pattern)
+          rules.push(`{ pattern: new RegExp(${JSON.stringify(source)}, ${JSON.stringify(flags)}), message: ${JSON.stringify(item.message || '')}, trigger: '${trigger[conf.tag]}' }`)
         }
       })
     }
@@ -177,7 +179,7 @@ function buildBeforeUpload(conf) {
     returnList.push('isRightSize')
   }
   if (conf.accept) {
-    acceptCode = `let isAccept = new RegExp('${conf.accept}').test(file.type)
+    acceptCode = `let isAccept = new RegExp(${JSON.stringify(conf.accept)}).test(file.type)
     if(!isAccept){
       this.$message.error('应该选择${conf.accept}类型的文件')
     }`

@@ -135,6 +135,8 @@
           <el-upload
             :action="uploadUrl"
             :ref="upload"
+            :auto-upload="false"
+            :before-upload="beforeUpload"
             :on-remove="handleRemove"
             :on-change="handleChange"
             :on-success="handleSuccess"
@@ -871,6 +873,8 @@
         <el-upload
           :action="uploadUrl"
           :ref="upload"
+          :auto-upload="false"
+          :before-upload="beforeUpload"
           :on-remove="pihandleRemove"
           :on-change="pihandleChange"
           :on-success="handleSuccess"
@@ -919,24 +923,17 @@
 
 <script>
 import {getToken} from "@/utils/auth";
-// import {listTecachievement} from "@/api/tec/tecachievement";
 import {
-  listTecachievement,
+  getTecachievement,
   addTecachievement,
   updateTecachievement,
-  uploadFile,
-  uploadFiles,
-  updateTecStatus
+  uploadFiles
 } from "@/api/tec/tecachievement";
 import {MessageBox, Message} from 'element-ui';
-import {uploadImg} from '@/api/tec/tecachievement';
-import {adduploadImg} from '@/api/tec/tecachievement';
-import {addTecteam} from "@/api/tec/tecteam";
-import row from "element-ui/packages/row";
 import {addTecpi, getTecpi, listTecpi, updateTecpi} from "@/api/tec/tecpi";
-import tecteam from "@/views/tec/tecteam/index.vue";
-import {updateVerticaltopic, updateTecVerticaltopicList, addTecVerticaltopicList} from "@/api/tec/verticaltopic";
 import moment from 'moment';
+import { getAchievementId, getImageUrls, normalizeAchievement, toCsv } from '@/utils/achievement';
+import { isAllowedExtension } from '@/utils/validate';
 
 
 export default {
@@ -1166,51 +1163,35 @@ export default {
       return this.form.background.replace(/[a-zA-Z]+/g, "?").replace(/\s/g, "").replace(/\./g, " ").replace(/[\d-]+/g, " ").length;
     }
   },
-  mounted() {
-    console.log('this.$route.query',this.$route)
-    if (this.$route.path === '/cs'  && this.$route.query != null) {
-      const data = this.$route.query
-      this.form.achievementid = data.achievementid
-      this.form.achievementname = data.achievementname
-      this.form.field = data.field.split(',')
-      this.tecTeamList = data.tecTeamList ??  []
-      this.tecVerticaltopicList = data.tecVerticaltopicList ?? []
-      this.form.college = data.college
-      this.form.way = data.way.split(',')
-      this.form.typesresults = data.typesresults.split(',')
-      this.form.introduction = data.introduction
-      this.form.intellectualproperty = data.intellectualproperty
-      this.form.contactname = data.contactname
-      this.form.staffid = data.staffid
-      this.form.email = data.email
-      this.form.phone = data.phone
-      this.form.address = data.address
-      this.form.award = data.award
-      this.form.benefit = data.benefit ?? ''
-      this.form.background = data.background
-      this.form.piId = data.piId
-      this.form.teamId = data.teamId
-      this.form.topicId = data.topicId
-      this.form.status = data.status
-      this.form.dept_id = data.dept_id
-      this.form.introductionImg = data.introductionImg
-      this.form.technologylevel = data.technologylevel ? data.technologylevel + '' : ''
-      this.form.advancementleve = data.advancementleve ? data.advancementleve + '' : ''
-      if (data.introductionImg !== null) {
-        this.imgList = data.introductionImg.split(',');
-        for (var i = 0; i < this.imgList.length; i++) {
-          this.imgList[i] = process.env.VUE_APP_BASE_API+'/profile' + this.imgList[i];
-        }
+  async mounted() {
+    const achievementid = getAchievementId(this.$route, undefined, false)
+    if (achievementid !== null) {
+      this.form.achievementid = achievementid
+      try {
+        const response = await getTecachievement(achievementid)
+        this.applyAchievementData(response.data)
+      } catch (error) {
+        this.$message.error('成果信息加载失败，请刷新后重试')
       }
-      if (this.form.piId !== null) {
-        getTecpi(this.form.piId).then(response => {
-          this.tecpi = response.data
-          this.getSelectOne(this.tecpi.piCollege)
-        })
-      }
+      return
+    }
+
+    const query = this.$route.query || {}
+    if (Object.keys(query).length > 0) {
+      this.applyAchievementData(query)
     }
   },
   methods: {
+    applyAchievementData(data) {
+      const normalized = normalizeAchievement(data)
+      this.form = { ...this.form, ...normalized }
+      this.tecTeamList = normalized.tecTeamList
+      this.tecVerticaltopicList = normalized.tecVerticaltopicList
+      this.imgList = getImageUrls(normalized.introductionImg, process.env.VUE_APP_BASE_API)
+      if (normalized.piId) {
+        this.getCollage(normalized.piId)
+      }
+    },
     //联系人是否为成果负责人
     handleChangecontact(value) {
       // 在这里编写处理勾选状态改变的逻辑
@@ -1437,23 +1418,17 @@ export default {
 
     // 上传预处理
     beforeUpload(file) {
-      //获取最后文件类型
-      const fileSuffix = file.name.substring(file.name.lastIndexOf(".") + 1);
-
-      const whiteList = ["doc", "docx", "pdf", "jpg", "jpeg", "png"];
-
-      if (whiteList.indexOf(fileSuffix) === -1) {
-        this.$modal.msgError("上传的附件只能是 doc、docx、pdf、jpg、jpeg和png格式");
-        return false;
+      if (!isAllowedExtension(file.name, ['jpg', 'jpeg', 'png'])) {
+        this.$modal.msgError("上传的图片只能是 jpg、jpeg 和 png 格式")
+        return false
       }
 
-      if (file.size == 0) {
-        this.$modal.msgError('文件不能为空');
-        return false;
+      if (file.size === 0) {
+        this.$modal.msgError('文件不能为空')
+        return false
       }
 
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
+      return true
     },
 
     handleChange(file, fileList) {
@@ -1575,12 +1550,8 @@ export default {
       // this.reset();
       // this.$refs.upload.clearFiles();
 
-      if (this.form.status == 1) {
-        this.$router.push('tec/draft')
-      } else {
-        this.$router.push('draft')
-      }
-      localStorage.setItem('csData', '');
+      this.$router.push('/draft')
+      localStorage.removeItem('csData')
     },
 
     back() {
@@ -1638,92 +1609,57 @@ export default {
     /** 提交按钮 */
     submitAchievementForm(status) {
       if (!this.tecpi.piCollege) {
-          this.$message.error('请填写成果负责人所属学院');
-          return;
+        this.$message.error('请填写成果负责人所属学院')
+        return
       }
       if (!this.tecpi.piId) {
-        this.$message.error('请填写成果负责人');
-        return;
+        this.$message.error('请填写成果负责人')
+        return
       }
       this.$refs["form"].validate(async valid => {
-        if (valid) {
-          console.log('操作的achievementid--->', this.form.achievementid)
-
-          this.form.field = this.form.field.join(',');
-          this.form.way = this.form.way.join(',');
-          this.form.typesresults = this.form.typesresults.join(',');
-          this.form.tecTeamList = this.tecTeamList;
-          this.form.tecVerticaltopicList = this.tecVerticaltopicList;
-          console.log('this.form.tecVerticaltopicList--->', this.form.tecVerticaltopicList)
-
-          this.form.status = status;
-
-          let file = [];
-          for (var i = 0; i < this.fileList.length; i++) {
-            file.push((this.fileList[i] || {}).raw)
-          }
-          //根据 form.achievementid 是否为空来判断是更新还是新增科技成果项
-          if (this.form.achievementid != null) { //更新
-
-            //处理文件
-            const formData = new FormData();
-            if (file.length !== 0) {
-              console.log('valid--->file', file.length)
-              for (var i = 0; i < file.length; i++) {
-                formData.append('avatarfile', file[i]);
-              }
-              await uploadFiles(formData).then(res => {
-                console.log('uploadFile---res', res)
-                this.form.introductionImg = res.data
-                console.log("图片名字"+this.form.introductionImg)
-              })
-            }
-
-            //处理成果负责人
-            if (this.tecpi.piCollege != null) {
-              // console.log('调用updateTecpi方法----->', this.tecpi)
-              updateTecpi(this.tecpi).then(response => {
-                // console.log('调用updateTecpi方法----->', response)
-              })
-            }
-
-            console.log('调用updateTecachievement方法----->', this.form)
-            updateTecachievement(this.form).then(response => {
-              this.$modal.msgSuccess("修改成功");
-              this.openTeamForm = false;
-              this.openTopic = false;
-              this.$router.push('/tec/draft')
-            });
-          } else { //新增
-            //处理文件
-            const formData = new FormData();
-            if (file.length !== 0)  {
-              console.log('valid--->file', file.length)
-              for (var i = 0; i < file.length; i++) {
-                formData.append('avatarfile', file[i]);
-              }
-              await uploadFiles(formData).then(res => {
-                console.log('uploadFile---res', res)
-                this.form.introductionImg = res.data
-                console.log("图片名字"+this.form.introductionImg)
-              })
-            }
-            console.log('调用addTecAchievement方法')
-            addTecachievement(this.form).then(response => {
-              this.$modal.msgSuccess("新增成功");
-              this.openTeamForm = false;
-              this.openTopic = false;
-            });
-            this.$router.push('/tec/draft')
-          }
-        }else {
-          // 表单验证不通过，提示用户有未填项
-          this.$message.error('请填写完整的成果信息');
+        if (!valid) {
+          this.$message.error('请填写完整的成果信息')
+          return
         }
-      });
-      this.finaldialogVisible = false;
-      //清空本地缓存
-      localStorage.setItem('csData', '');
+
+        const payload = {
+          ...this.form,
+          field: toCsv(this.form.field),
+          way: toCsv(this.form.way),
+          typesresults: toCsv(this.form.typesresults),
+          tecTeamList: this.tecTeamList.map(item => ({ ...item })),
+          tecVerticaltopicList: this.tecVerticaltopicList.map(item => ({ ...item })),
+          status
+        }
+
+        try {
+          const files = this.fileList.map(item => item.raw).filter(Boolean)
+          if (files.length > 0) {
+            const formData = new FormData()
+            files.forEach(file => formData.append('avatarfile', file))
+            const response = await uploadFiles(formData)
+            payload.introductionImg = response.data
+            this.form.introductionImg = response.data
+          }
+
+          if (payload.achievementid != null) {
+            await updateTecpi({ ...this.tecpi })
+            await updateTecachievement(payload)
+            this.$modal.msgSuccess("修改成功")
+          } else {
+            await addTecachievement(payload)
+            this.$modal.msgSuccess("新增成功")
+          }
+
+          this.openTeamForm = false
+          this.openTopic = false
+          this.finaldialogVisible = false
+          localStorage.removeItem('csData')
+          this.$router.push('/draft')
+        } catch (error) {
+          this.$message.error('保存失败，请重试')
+        }
+      })
     },
 
     //重置团队成员表单
@@ -1962,34 +1898,28 @@ export default {
 
     //成果负责人编辑确定按钮
     async submitTecPiForm() {
-      let pifile = [];
-      for (var i = 0; i < this.pifileList.length; i++) {
-        pifile.push((this.pifileList[i] || {}).raw)
+      const valid = await new Promise(resolve => this.$refs["formPi"].validate(resolve))
+      if (!valid) {
+        return
       }
-      //处理文件
-      const piformData = new FormData();
-      if (pifile.length !== 0) {
-        for (var i = 0; i < pifile.length; i++) {
-          piformData.append('avatarfile', pifile[i]);
+
+      try {
+        const files = this.pifileList.map(item => item.raw).filter(Boolean)
+        if (files.length > 0) {
+          const formData = new FormData()
+          files.forEach(file => formData.append('avatarfile', file))
+          const response = await uploadFiles(formData)
+          this.formPi.piImg = response.data
         }
-        await uploadFiles(piformData).then(res => {
-          console.log('uploadFile---res', res)
-          this.formPi.piImg = res.data
-          console.log(this.formPi.piImg)
-        })
+        await addTecpi(this.formPi)
+        this.$modal.msgSuccess("新增成功")
+        this.resetPi()
+        this.openPiForm = false
+        this.getSelectOne(this.tecpi.piCollege)
+      } catch (error) {
+        this.$message.error('保存成果负责人失败，请重试')
       }
-      this.$refs["formPi"].validate( valid => {
-        if (valid) {
-          addTecpi(this.formPi).then(response => {
-            this.$modal.msgSuccess("新增成功");
-            this.resetPi();
-            this.openPiForm = false;
-            //刷新负责人列表数据
-            this.getSelectOne(this.tecpi.piCollege)
-          });
-        }
-      });
-      this.pifileList = [];
+      this.pifileList = []
     },
     DownloadWord() {
       // 构建需要下载的文件的 URL

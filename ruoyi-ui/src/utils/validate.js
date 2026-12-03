@@ -81,3 +81,35 @@ export function isArray(arg) {
   }
   return Array.isArray(arg)
 }
+
+export function getFileExtension(fileName) {
+  const name = String(fileName || '')
+  const index = name.lastIndexOf('.')
+  if (index <= 0 || index === name.length - 1) {
+    return ''
+  }
+  return name.slice(index + 1).toLowerCase()
+}
+
+export function isAllowedExtension(fileName, allowedExtensions) {
+  const extension = getFileExtension(fileName)
+  if (!extension || !Array.isArray(allowedExtensions)) {
+    return false
+  }
+  return allowedExtensions.some(type => {
+    const allowed = String(type || '').replace(/^\./, '').toLowerCase()
+    return allowed === extension
+  })
+}
+
+export function parseRegExp(input) {
+  if (typeof input !== 'string' || !input.trim()) {
+    throw new Error('正则表达式不能为空')
+  }
+  const value = input.trim()
+  const match = value.match(/^\/([\s\S]*)\/([a-z]*)$/i)
+  const source = match ? match[1] : value
+  const flags = match ? match[2] : ''
+  const regexp = new RegExp(source, flags)
+  return { source, flags, regexp }
+}

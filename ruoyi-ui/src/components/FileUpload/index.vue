@@ -40,6 +40,7 @@
 
 <script>
 import { getToken } from "@/utils/auth";
+import { isAllowedExtension } from "@/utils/validate";
 
 export default {
   name: "FileUpload",
@@ -111,20 +112,9 @@ export default {
     // 上传前校检格式和大小
     handleBeforeUpload(file) {
       // 校检文件类型
-      if (this.fileType) {
-        let fileExtension = "";
-        if (file.name.lastIndexOf(".") > -1) {
-          fileExtension = file.name.slice(file.name.lastIndexOf(".") + 1);
-        }
-        const isTypeOk = this.fileType.some((type) => {
-          if (file.type.indexOf(type) > -1) return true;
-          if (fileExtension && fileExtension.indexOf(type) > -1) return true;
-          return false;
-        });
-        if (!isTypeOk) {
-          this.$message.error(`文件格式不正确, 请上传${this.fileType.join("/")}格式文件!`);
-          return false;
-        }
+      if (!isAllowedExtension(file.name, this.fileType)) {
+        this.$message.error(`文件格式不正确, 请上传${this.fileType.join("/")}格式文件!`);
+        return false;
       }
       // 校检文件大小
       if (this.fileSize) {
@@ -141,7 +131,7 @@ export default {
       this.$message.error(`上传文件数量不能超过 ${this.limit} 个!`);
     },
     // 上传失败
-    handleUploadError(err) {
+    handleUploadError() {
       this.$message.error("上传失败, 请重试");
     },
     // 上传成功回调

@@ -1,7 +1,6 @@
-import {login, logout, getInfo, getPublicKey} from '@/api/login'
+import { login, logout, getInfo, getPublicKey as fetchPublicKey } from '@/api/login'
 import { getToken, setToken, removeToken } from '@/utils/auth'
-import {encrypt} from "../../utils/jsencrypt";
-import res from "@/store/getters";
+import { encrypt } from '../../utils/jsencrypt'
 
 const user = {
   state: {
@@ -32,36 +31,20 @@ const user = {
 
   actions: {
     getPublicKey() {
-      return new Promise((resolve, reject) => {
-        getPublicKey()
-          .then(res => {
-            resolve(res)
-          })
-          .catch(error => {
-            reject(error)
-          })
-      })
+      return fetchPublicKey()
     },
     // 登录
     Login({ commit, dispatch }, userInfo) {
-      return new Promise((resolve, reject) => {
-        dispatch('getPublicKey').then(res => {
-
-          let publicKey = res.publicKey
-          const username = userInfo.username.trim()
-          //调用加密方法(传密码和公钥)
-          const password = encrypt(userInfo.password, publicKey)
-          const code = userInfo.code
-          const uuid = userInfo.uuid
-          login(username, password, code, uuid)
-            .then(res => {
-              setToken(res.token)
-              commit('SET_TOKEN', res.token)
-              resolve(res)
-            })
-            .catch(error => {
-              reject(error)
-            })
+      return dispatch('getPublicKey').then(res => {
+        const publicKey = res.publicKey
+        const username = userInfo.username.trim()
+        const password = encrypt(userInfo.password, publicKey)
+        const code = userInfo.code
+        const uuid = userInfo.uuid
+        return login(username, password, code, uuid).then(res => {
+          setToken(res.token)
+          commit('SET_TOKEN', res.token)
+          return res
         })
       })
     },
@@ -71,7 +54,7 @@ const user = {
       return new Promise((resolve, reject) => {
         getInfo().then(res => {
           const user = res.user
-          const avatar = user.avatar == "" ? require("@/assets/images/profile.jpg") : process.env.VUE_APP_BASE_API + user.avatar;
+          const avatar = user.avatar === '' ? require('@/assets/images/profile.jpg') : process.env.VUE_APP_BASE_API + user.avatar
           if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
             commit('SET_ROLES', res.roles)
             commit('SET_PERMISSIONS', res.permissions)
