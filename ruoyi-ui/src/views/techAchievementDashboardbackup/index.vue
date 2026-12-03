@@ -219,7 +219,7 @@
                 <img src="./image/三角形-反.png" alt="">
               </div>
               <div class="chart-container" id="gradeChart" style="height: 3rem; z-index: 1000;">
-                <Donut3D :optionData="chartData" :key="componentKey" style="z-index: 1000;" />
+                <Donut3D :option-data="chartData" :key="componentKey" style="z-index: 1000;" />
               </div>
 
 
@@ -526,9 +526,9 @@ export default {
     document.querySelector("html").style.fontSize = "100px";
     document.querySelector("body").style.fontSize = "16px";
     (function (doc, win) {
-      var docEI = doc.documentElement,
-        resizeEvt = 'orientationchange' in window ? 'orientataionchange' : 'resize',
-        recalc = function () {
+      var docEI = doc.documentElement;
+        var resizeEvt = 'orientationchange' in window ? 'orientataionchange' : 'resize';
+        var recalc = function () {
           var clientWidth = docEI.clientWidth;
           if (!clientWidth) return;
           //100是字体大小，1536是开发时浏览器窗口的宽度，等比计算
@@ -623,9 +623,6 @@ export default {
     //   // 具体配置项
     // };
     // ratingChart.setOption(ratingOption);
-
-
-
   },
   beforeDestroy() {
     // 1. 清除所有 ECharts 实例
@@ -894,10 +891,10 @@ export default {
     // 历年专利申请趋势
     updateApplicationTrendChartWithPatentData() {
       getPatentCountsByYear().then(applicationData => { // 使用你定义的接口获取数据
-        let applications = [];
-        let authorizedCounts = [];
-        let publishedCounts = [];
-        let years = []; // 初始化 years 数组
+        const applications = [];
+        const authorizedCounts = [];
+        const publishedCounts = [];
+        const years = []; // 初始化 years 数组
 
 
         // 遍历数据，填充对应的字段
@@ -909,7 +906,6 @@ export default {
             applications.push(item.applications); // 总申请数
             authorizedCounts.push(item.authorizedCounts); // 授权数
             publishedCounts.push(item.publishedCounts); // 公开总数
-
           }
         });
 
@@ -1012,11 +1008,11 @@ export default {
     updateChartWithPatentData() {
       getPatentCountsByYear().then(patentData => {
         // 准备存储每种类型的数据
-        let operationTotal = [];
-        let transfers = [];
-        let licenses = [];
-        let pledges = [];
-        let years = []; // 初始化 years 数组
+        const operationTotal = [];
+        const transfers = [];
+        const licenses = [];
+        const pledges = [];
+        const years = []; // 初始化 years 数组
 
         // 计算每一年的运营总数、转移、许可和质押的数量
         patentData.forEach(item => {
@@ -1114,7 +1110,7 @@ export default {
 
         if (response && typeof response === 'object') {
           //console.log('正在处理数据...');
-          let rawData = [
+          const rawData = [
             { name: 'A等级', value: response.total_grade_a, itemStyle: { color: '#19E7CF' } },
             { name: 'B等级', value: response.total_grade_b, itemStyle: { color: '#FFF99F' } },
             { name: 'C等级', value: response.total_grade_c, itemStyle: { color: '#5CCAFF' } },

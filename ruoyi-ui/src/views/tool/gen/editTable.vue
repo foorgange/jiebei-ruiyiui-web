@@ -285,7 +285,7 @@ export default {
         if (validateResult) {
           const genTable = Object.assign({}, basicForm.model, genForm.model);
           console.log("this.info.leftTreeColumnId:"+this.info.leftTreeColumnId);
-          for(let i in this.columns){
+          for(const i in this.columns){
             if(this.columns[i].columnId === this.info.leftTreeColumnId){
               this.columns[i].leftTreeFlag = 1;
             }else{
@@ -344,7 +344,7 @@ export default {
       onEnd: evt => {
         const targetRow = this.columns.splice(evt.oldIndex, 1)[0];
         this.columns.splice(evt.newIndex, 0, targetRow);
-        for (let index in this.columns) {
+        for (const index in this.columns) {
           this.columns[index].sort = parseInt(index) + 1;
         }
       }

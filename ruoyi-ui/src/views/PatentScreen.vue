@@ -71,7 +71,7 @@
           </div>
         </div>
       </div>
-  
+
       <!-- 专利授权数量部分 -->
       <div class="patent-grant-section">
         <div class="section-header">
@@ -83,17 +83,17 @@
             <div class="title-decoration right"></div>
           </div>
         </div>
-        
+
         <div class="total-count">
           <div class="count-value">12</div>
         </div>
-  
+
         <div class="grant-stats">
           <div class="stat-item">
             <div class="progress-ring">
               <svg viewBox="0 0 100 100">
                 <circle class="progress-ring-bg" cx="50" cy="50" r="45"/>
-                <circle class="progress-ring-circle" cx="50" cy="50" r="45" 
+                <circle class="progress-ring-circle" cx="50" cy="50" r="45"
                   :style="{ strokeDashoffset: calculateOffset(87.22) }"/>
               </svg>
               <div class="progress-text">
@@ -103,12 +103,12 @@
             </div>
             <div class="stat-label">发明专利</div>
           </div>
-  
+
           <div class="stat-item">
             <div class="progress-ring">
               <svg viewBox="0 0 100 100">
                 <circle class="progress-ring-bg" cx="50" cy="50" r="45"/>
-                <circle class="progress-ring-circle" cx="50" cy="50" r="45" 
+                <circle class="progress-ring-circle" cx="50" cy="50" r="45"
                   :style="{ strokeDashoffset: calculateOffset(12.03) }"/>
               </svg>
               <div class="progress-text">
@@ -118,12 +118,12 @@
             </div>
             <div class="stat-label">实用新型</div>
           </div>
-  
+
           <div class="stat-item">
             <div class="progress-ring">
               <svg viewBox="0 0 100 100">
                 <circle class="progress-ring-bg" cx="50" cy="50" r="45"/>
-                <circle class="progress-ring-circle" cx="50" cy="50" r="45" 
+                <circle class="progress-ring-circle" cx="50" cy="50" r="45"
                   :style="{ strokeDashoffset: calculateOffset(0.75) }"/>
               </svg>
               <div class="progress-text">
@@ -137,7 +137,7 @@
       </div>
     </div>
   </template>
-  
+
   <script>
   export default {
     name: 'PatentStats',
@@ -149,14 +149,14 @@
     }
   }
   </script>
-  
+
   <style scoped>
   .patent-stats-container {
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
-  
+
   /* 通用样式 */
   .patent-stat-section,
   .patent-grant-section {
@@ -166,7 +166,7 @@
     position: relative;
     overflow: hidden;
     --border-angle: 45deg;
-    --border-gradient: linear-gradient(var(--border-angle), 
+    --border-gradient: linear-gradient(var(--border-angle),
       rgba(0,157,255,0.1),
       rgba(0,157,255,0.4) 25%,
       rgba(0,157,255,0.8) 50%,
@@ -174,12 +174,12 @@
       rgba(0,157,255,0.1)
     );
   }
-  
+
   .section-header {
     padding: 10px 20px;
     position: relative;
   }
-  
+
   .title-box {
     color: #fff;
     font-size: 16px;
@@ -194,7 +194,7 @@
     margin-left: 0;
     width: fit-content;
   }
-  
+
   .title-text {
     position: relative;
     padding: 0 15px;
@@ -204,7 +204,7 @@
     -webkit-text-fill-color: transparent;
     text-shadow: 0 0 10px rgba(0,157,255,0.5);
   }
-  
+
   .title-decoration {
     position: absolute;
     width: 40px;
@@ -212,17 +212,17 @@
     background: var(--border-gradient);
     opacity: 0.8;
   }
-  
+
   .title-decoration.left {
     left: -50px;
     transform: skew(-45deg);
   }
-  
+
   .title-decoration.right {
     right: -50px;
     transform: skew(45deg);
   }
-  
+
   .dot {
     width: 4px;
     height: 4px;
@@ -233,7 +233,7 @@
     animation: pulse 2s infinite;
     position: relative;
   }
-  
+
   .dot::after {
     content: '';
     position: absolute;
@@ -244,7 +244,7 @@
     filter: blur(2px);
     animation: dotGlow 2s infinite;
   }
-  
+
   /* 专利分类统计样式 */
   .stat-cards {
     display: flex;
@@ -252,14 +252,14 @@
     padding: 20px;
     gap: 20px;
   }
-  
+
   .stat-card {
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  
+
   .card-label {
     color: #fff;
     font-size: 14px;
@@ -267,13 +267,13 @@
     text-align: center;
     text-shadow: 0 0 10px rgba(0,157,255,0.5);
   }
-  
+
   .card-value {
     position: relative;
     perspective: 1000px;
     height: 60px;
   }
-  
+
   .value-box {
     position: relative;
     width: 100%;
@@ -282,12 +282,12 @@
     transform: translateZ(20px) skew(-8deg);
     transition: all 0.3s ease;
     border: 1px solid rgba(0,157,255,0.3);
-    background: linear-gradient(135deg, 
+    background: linear-gradient(135deg,
       rgba(0,24,62,0.9) 0%,
       rgba(0,41,107,0.9) 100%
     );
   }
-  
+
   .value-border-top,
   .value-border-bottom,
   .value-border-left,
@@ -297,41 +297,41 @@
     opacity: 0.8;
     filter: blur(0.5px);
   }
-  
+
   .value-border-top,
   .value-border-bottom {
     height: 2px;
     left: 10px;
     right: 10px;
   }
-  
+
   .value-border-left,
   .value-border-right {
     width: 2px;
     top: 10px;
     bottom: 10px;
   }
-  
+
   .value-border-top {
     top: 0;
     transform: skew(-45deg);
   }
-  
+
   .value-border-bottom {
     bottom: 0;
     transform: skew(45deg);
   }
-  
+
   .value-border-left {
     left: 0;
     transform: skew(0deg, 45deg);
   }
-  
+
   .value-border-right {
     right: 0;
     transform: skew(0deg, -45deg);
   }
-  
+
   .number {
     display: block;
     font-size: 32px;
@@ -350,14 +350,14 @@
     font-family: 'DIN', 'Arial', sans-serif;
     letter-spacing: 2px;
   }
-  
+
   /* 专利授权数量样式 */
   .total-count {
     text-align: center;
     padding: 20px 0;
     position: relative;
   }
-  
+
   .count-value {
     font-size: 48px;
     font-weight: 500;
@@ -370,14 +370,14 @@
     position: relative;
     z-index: 2;
   }
-  
+
   .grant-stats {
     display: flex;
     justify-content: space-around;
     padding: 20px;
     gap: 30px;
   }
-  
+
   .stat-item {
     flex: 1;
     display: flex;
@@ -385,23 +385,23 @@
     align-items: center;
     gap: 10px;
   }
-  
+
   .progress-ring {
     position: relative;
     width: 100px;
     height: 100px;
   }
-  
+
   .progress-ring svg {
     transform: rotate(-90deg);
   }
-  
+
   .progress-ring-bg {
     fill: none;
     stroke: rgba(0, 157, 255, 0.1);
     stroke-width: 4;
   }
-  
+
   .progress-ring-circle {
     fill: none;
     stroke: #00CCFF;
@@ -411,7 +411,7 @@
     transition: stroke-dashoffset 0.5s ease;
     filter: drop-shadow(0 0 4px #00CCFF);
   }
-  
+
   .progress-text {
     position: absolute;
     top: 50%;
@@ -421,20 +421,20 @@
     color: #fff;
     font-family: 'DIN', 'Arial', sans-serif;
   }
-  
+
   .progress-text .value {
     font-size: 20px;
     font-weight: 500;
     color: #00CCFF;
     text-shadow: 0 0 10px rgba(0, 204, 255, 0.5);
   }
-  
+
   .progress-text .unit {
     font-size: 12px;
     margin-left: 2px;
     opacity: 0.8;
   }
-  
+
   /* 动画 */
   @keyframes numberGlow {
     0% {
@@ -447,7 +447,7 @@
       text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
     }
   }
-  
+
   @keyframes dotGlow {
     0%, 100% {
       transform: scale(1);
@@ -458,7 +458,7 @@
       opacity: 0.8;
     }
   }
-  
+
   @keyframes pulse {
     0% {
       transform: scale(1);
@@ -473,7 +473,7 @@
       opacity: 1;
     }
   }
-  
+
   /* 响应式设计 */
   @media (max-width: 768px) {
     .stat-cards,
@@ -481,19 +481,19 @@
       flex-direction: column;
       align-items: center;
     }
-  
+
     .stat-card,
     .stat-item {
       width: 100%;
       max-width: 200px;
     }
-  
+
     .number {
       font-size: 24px;
     }
-  
+
     .count-value {
       font-size: 36px;
     }
   }
-  </style> 
+  </style>

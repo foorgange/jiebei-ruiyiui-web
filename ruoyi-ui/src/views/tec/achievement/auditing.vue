@@ -532,13 +532,12 @@ export default {
     },
 
     getSelectOne(data) {
-      let getSelectOneQueryParams = {
+      const getSelectOneQueryParams = {
         college: data
       }
       listTecpi(getSelectOneQueryParams).then(response => {
         this.nameList = response.rows
       });
-
     },
     getSelectTwo(data) {
       console.log('piId', data)

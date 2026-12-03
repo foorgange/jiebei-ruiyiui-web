@@ -92,7 +92,7 @@ export default {
   },
   computed: {
     styles() {
-      let style = {};
+      const style = {};
       if (this.minHeight) {
         style.minHeight = `${this.minHeight}px`;
       }
@@ -127,7 +127,7 @@ export default {
       this.Quill = new Quill(editor, this.options);
       // 如果设置了上传地址则自定义图片上传事件
       if (this.type == 'url') {
-        let toolbar = this.Quill.getModule("toolbar");
+        const toolbar = this.Quill.getModule("toolbar");
         toolbar.addHandler("image", (value) => {
           this.uploadType = "image";
           if (value) {
@@ -170,11 +170,11 @@ export default {
     },
     handleUploadSuccess(res, file) {
       // 获取富文本组件实例
-      let quill = this.Quill;
+      const quill = this.Quill;
       // 如果上传成功
       if (res.code == 200) {
         // 获取光标所在位置
-        let length = quill.getSelection().index;
+        const length = quill.getSelection().index;
         // 插入图片  res.url为服务器返回的图片地址
         quill.insertEmbed(length, "image", process.env.VUE_APP_BASE_API + res.fileName);
         // 调整光标到最后

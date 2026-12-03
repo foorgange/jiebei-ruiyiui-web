@@ -5,7 +5,7 @@ import request from '@/utils/request'
  * @param query - 应包含需要发送到后端的查询条件，这里应是一个符合PatentQueryVo结构的对象
  */
 export function listPatents(query) {
-  return request({  
+  return request({
     url: '/api/patents/getListByPatentQueryVo?pageNum='+query.pageNum +'&pageSize='+query.pageSize, // 修改URL以匹配后端接口
     method: 'post', // 更改为POST方法
     data: query // 使用data字段来发送请求体内容，而不是params

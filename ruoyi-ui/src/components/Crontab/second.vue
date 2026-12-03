@@ -46,7 +46,7 @@ export default {
 			checkNum: this.$options.propsData.check
 		}
 	},
-	name: 'crontab-second',
+	name: 'CrontabSecond',
 	props: ['check', 'radioParent'],
 	methods: {
 		// 单选按钮值变化时
@@ -87,8 +87,7 @@ export default {
 		},
 		othChange() {
 			// 反解析
-			let ins = this.cron.second
-			('反解析 second', ins);
+			const ins = this.cron.second('反解析 second', ins);
 			if (ins === '*') {
 				this.radioValue = 1;
 			} else if (ins.indexOf('-') > -1) {
@@ -125,7 +124,7 @@ export default {
 		},
 		// 计算勾选的checkbox值合集
 		checkboxString: function () {
-			let str = this.checkboxList.join();
+			const str = this.checkboxList.join();
 			return str == '' ? '*' : str;
 		}
 	}

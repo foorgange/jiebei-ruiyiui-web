@@ -42,14 +42,13 @@ router.beforeEach((to, from, next) => {
       // 在免登录白名单，直接进入
       next()
     }else if(to.path === '/registerend'){
-      let uucode = sessionStorage.getItem('uucode');
+      const uucode = sessionStorage.getItem('uucode');
       if(uucode === null || uucode === ''){
         next({ path: '/register' })
       }else{
         next()
       }
-    }
-    else {
+    } else {
       next(`/login?redirect=${to.fullPath}`) // 否则全部重定向到登录页
       NProgress.done()
     }

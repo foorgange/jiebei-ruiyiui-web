@@ -93,7 +93,7 @@
           ></el-option>
         </el-select>
       </el-form-item>
-      <el-form-item  v-if="natural" label="课题子类" prop="naturalSciences">
+      <el-form-item v-if="natural" label="课题子类" prop="naturalSciences">
         <el-select v-model="tecachievementVO.tecVerticaltopic.topicSubcategory" placeholder="请选择具体课题类别"
                    clearable size="small" class="w1">
           <el-option
@@ -143,7 +143,7 @@
         >导出
         </el-button>
       </el-col>
-      <el-col :span="1.5"  style="padding-right: 40px">
+      <el-col :span="1.5" style="padding-right: 40px">
         <el-button
           type="danger"
           icon="el-icon-circle-close"
@@ -447,7 +447,7 @@ export default {
     // this.getList();
     this.getDeptId();
     // this.getListByTecachievementV();
-    if (this.tecachievementVO.pageNum ) {
+    if (this.tecachievementVO.pageNum) {
       this.tecachievementVO.pageNum = this.$route.query.page || 1;
       this.getListByTecachievementV();
       console.log('本页面的this.$route.query.page',this.$route.query.page)
@@ -577,7 +577,7 @@ export default {
       } else {
         this.tecachievementList = [];
         listTecachievement(this.queryParams).then(response => {
-          console.log('旧',this.tecachievementList )
+          console.log('旧',this.tecachievementList)
           this.tecachievementList = response.rows;
           this.total = response.total;
           this.loading = false;
@@ -677,7 +677,6 @@ export default {
         this.tecachievementVO.endTime='',
         this.startAndEndTime = null,
         this.handleQuery();
-
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
@@ -776,8 +775,7 @@ export default {
     handleDelete(row) {
       console.log(row)
       if (this.deptId == 103) {
-        this.$modal.confirm('是否确认删除本条科技成果？').then
-        (() => Promise.all([delTecachievement(row.achievementid), delTecteam(row.teamId)])).then(() => {
+        this.$modal.confirm('是否确认删除本条科技成果？').then(() => Promise.all([delTecachievement(row.achievementid), delTecteam(row.teamId)])).then(() => {
           this.getListByTecachievementV();
           this.$modal.msgSuccess("删除成功");
         }).catch(() => {
@@ -817,7 +815,7 @@ export default {
     getSelectOne(data) {
       // console.log("调用事件")
       this.tecachievementVO.piId = null
-      let getSelectOneQueryParams = {
+      const getSelectOneQueryParams = {
         piCollege: data
       }
       console.log('getSelectOneQueryParams',getSelectOneQueryParams)

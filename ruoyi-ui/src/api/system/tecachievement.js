@@ -10,7 +10,7 @@ export function listTecachievement(query) {
 }
 
 // 查询科技成果增删改查详细
-export function getTecachievement( achievementid) {
+export function getTecachievement(achievementid) {
   return request({
     url: '/system/tecachievement/' +  achievementid,
     method: 'get'
@@ -36,7 +36,7 @@ export function updateTecachievement(data) {
 }
 
 // 删除科技成果增删改查
-export function delTecachievement( achievementid) {
+export function delTecachievement(achievementid) {
   return request({
     url: '/system/tecachievement/' +  achievementid,
     method: 'delete'

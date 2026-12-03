@@ -154,7 +154,7 @@ export default {
       })
     },
     getExpertProportionChartData() {
-      let expertNumList = new Map()
+      const expertNumList = new Map()
       getExpertNum().then((res) => {
         for (let i = 0; i < res['length']; i++) {
           const item = {
@@ -168,7 +168,6 @@ export default {
           }
         }
       })
-
     }
   },
   created() {

@@ -46,8 +46,8 @@ export default {
     })
   },
 
-  zip(url, name) {
-    var url = baseURL + url
+  zip(path, name) {
+    const url = baseURL + path
     axios({
       method: 'get',
       url: url,

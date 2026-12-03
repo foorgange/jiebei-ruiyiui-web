@@ -45,7 +45,7 @@ export default {
   },
   created() {
     // 显隐列初始默认隐藏列
-    for (let item in this.columns) {
+    for (const item in this.columns) {
       if (this.columns[item].visible === false) {
         this.value.push(parseInt(item));
       }

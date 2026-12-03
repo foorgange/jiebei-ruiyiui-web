@@ -62,7 +62,7 @@ export default {
 			checkNum: this.$options.propsData.check
 		}
 	},
-	name: 'crontab-week',
+	name: 'CrontabWeek',
 	props: ['check', 'cron'],
 	methods: {
 		// 单选按钮值变化时
@@ -159,7 +159,7 @@ export default {
 		},
 		// 计算勾选的checkbox值合集
 		checkboxString: function () {
-			let str = this.checkboxList.join();
+			const str = this.checkboxList.join();
 			return str == '' ? '*' : str;
 		}
 	}

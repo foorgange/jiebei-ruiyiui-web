@@ -36,7 +36,7 @@ export default {
         init() {
             //构建3d饼状图
             // 修改这里，使用引入的echarts而不是this.$echarts
-            let myChart = echarts.init(document.getElementById('charts'));
+            const myChart = echarts.init(document.getElementById('charts'));
             this.option = this.getPie3D(this.optionData, 0.76);
             myChart.setOption(this.option);
             //鼠标移动上去特效效果
@@ -44,21 +44,21 @@ export default {
         },
         //配置构建 pieData 饼图数据 internalDiameterRatio:透明的空心占比
         getPie3D(pieData, internalDiameterRatio) {
-            let that = this;
-            let series = [];
+            const that = this;
+            const series = [];
             let sumValue = 0;
             let startValue = 0;
             let endValue = 0;
             let legendData = [];
             let legendBfb = [];
-            let k = 1 - internalDiameterRatio;
+            const k = 1 - internalDiameterRatio;
             pieData.sort((a, b) => {
                 return (b.value - a.value);
             });
             // 为每一个饼图数据，生成一个 series-surface(参数曲面) 配置
             for (let i = 0; i < pieData.length; i++) {
                 sumValue += pieData[i].value;
-                let seriesItem = {
+                const seriesItem = {
                     //系统名称
                     name: typeof pieData[i].name === 'undefined' ? `series${i}` : pieData[i].name,
                     type: 'surface',
@@ -81,10 +81,10 @@ export default {
                 };
 
                 //曲面的颜色、不透明度等样式。
-                if (typeof pieData[i].itemStyle != 'undefined') {
-                    let itemStyle = {};
-                    typeof pieData[i].itemStyle.color != 'undefined' ? itemStyle.color = pieData[i].itemStyle.color : null;
-                    typeof pieData[i].itemStyle.opacity != 'undefined' ? itemStyle.opacity = pieData[i].itemStyle.opacity : null;
+                if (typeof pieData[i].itemStyle !== 'undefined') {
+                    const itemStyle = {};
+                    typeof pieData[i].itemStyle.color !== 'undefined' ? itemStyle.color = pieData[i].itemStyle.color : null;
+                    typeof pieData[i].itemStyle.opacity !== 'undefined' ? itemStyle.opacity = pieData[i].itemStyle.opacity : null;
                     seriesItem.itemStyle = itemStyle;
                 }
                 series.push(seriesItem);
@@ -101,7 +101,7 @@ export default {
                 series[i].parametricEquation = that.getParametricEquation(series[i].pieData.startRatio, series[i].pieData.endRatio,
                     false, false, k, series[i].pieData.value);
                 startValue = endValue;
-                let bfb = that.fomatFloat(series[i].pieData.value / sumValue, 4);
+                const bfb = that.fomatFloat(series[i].pieData.value / sumValue, 4);
                 legendData.push({
                     name: series[i].name,
                     value: bfb
@@ -110,13 +110,12 @@ export default {
                     name: series[i].name,
                     value: bfb
                 });
-
             }
 
             //(第二个参数可以设置你这个环形的高低程度)
-            let boxHeight = this.getHeight3D(series, 20);//通过传参设定3d饼/环的高度
+            const boxHeight = this.getHeight3D(series, 20);//通过传参设定3d饼/环的高度
             // 准备待返回的配置项，把准备好的 legendData、series 传入。
-            let option = {
+            const option = {
                 //图例组件
                 legend: {
 
@@ -138,20 +137,11 @@ export default {
                     show: true,
                     icon: 'circle',
                     //格式化图例文本（我是数值什么显示什么）
-                    formatter: function (name) {
-                        var target;
-                        for (var i = 0, l = pieData.length; i < l; i++) {
-                            if (pieData[i].name == name) {
-                                target = pieData[i].value;
-                            }
-                        }
-                        return `${name}: ${target}`;
-                    },
                     // 这个可以显示百分比那种（可以根据你想要的来配置）
                     //百分比设置
                     formatter: function (param) {
-                        let item = legendBfb.filter(item => item.name == param)[0];
-                        let bfs = that.fomatFloat(item.value * 100,1) + "%";
+                        const item = legendBfb.filter(item => item.name == param)[0];
+                        const bfs = that.fomatFloat(item.value * 100,1) + "%";
                         console.log(item.name)
                         return `${item.name} :${bfs}`;
                     }
@@ -189,7 +179,7 @@ export default {
                       acc[item.name] = item.value;
                       return acc;
                     }, {});
-                    let bfb = ((option.series[params.seriesIndex].pieData.endRatio - option.series[params.seriesIndex].pieData.startRatio) *
+                    const bfb = ((option.series[params.seriesIndex].pieData.endRatio - option.series[params.seriesIndex].pieData.startRatio) *
                       100).toFixed(2);
                     return `<div style="z-index: 1000;">${params.seriesName}<br/>` +
                       `<span style="display:inline-block;margin-right:5px;border-radius:10px;width:10px;height:10px;background-color:${params.color};"></span>` +
@@ -253,10 +243,10 @@ export default {
         // 生成扇形的曲面参数方程，用于 series-surface.parametricEquation
         getParametricEquation(startRatio, endRatio, isSelected, isHovered, k, h) {
             // 计算
-            let midRatio = (startRatio + endRatio) / 2;
-            let startRadian = startRatio * Math.PI * 2;
-            let endRadian = endRatio * Math.PI * 2;
-            let midRadian = midRatio * Math.PI * 2;
+            const midRatio = (startRatio + endRatio) / 2;
+            const startRadian = startRatio * Math.PI * 2;
+            const endRadian = endRatio * Math.PI * 2;
+            const midRadian = midRatio * Math.PI * 2;
             // 如果只有一个扇形，则不实现选中效果。
             if (startRatio === 0 && endRatio === 1) {
                 isSelected = false;
@@ -264,10 +254,10 @@ export default {
             // 通过扇形内径/外径的值，换算出辅助参数 k（默认值 1/3）
             k = typeof k !== 'undefined' ? k : 1 / 3;
             // 计算选中效果分别在 x 轴、y 轴方向上的位移（未选中，则位移均为 0）
-            let offsetX = isSelected ? Math.cos(midRadian) * 0.1 : 0;
-            let offsetY = isSelected ? Math.sin(midRadian) * 0.1 : 0;
+            const offsetX = isSelected ? Math.cos(midRadian) * 0.1 : 0;
+            const offsetY = isSelected ? Math.sin(midRadian) * 0.1 : 0;
             // 计算高亮效果的放大比例（未高亮，则比例为 1）
-            let hoverRate = isHovered ? 3 : 1;
+            const hoverRate = isHovered ? 3 : 1;
             // 返回曲面参数方程
             return {
                 u: {
@@ -303,25 +293,25 @@ export default {
                         return Math.sin(u);
                     }
                     if (u > Math.PI * 2.5) {
-                        return Math.sin(u) * h * .1;
+                        return Math.sin(u) * h * 0.1;
                     }
-                    return Math.sin(v) > 0 ? 1 * h * .1 : -1;
+                    return Math.sin(v) > 0 ? 1 * h * 0.1 : -1;
                 }
             };
         },
         // 监听鼠标事件，实现饼图选中效果（单选），近似实现高亮（放大）效果。
         bindListen(myChart) {
-            let that = this;
+            const that = this;
             let selectedIndex = '';
             let hoveredIndex = '';
             // 监听点击事件，实现选中效果（单选）
             myChart.on('click', function (params) {
                 // 从 option.series 中读取重新渲染扇形所需的参数，将是否选中取反。
-                let isSelected = !that.option.series[params.seriesIndex].pieStatus.selected;
-                let isHovered = that.option.series[params.seriesIndex].pieStatus.hovered;
-                let k = that.option.series[params.seriesIndex].pieStatus.k;
-                let startRatio = that.option.series[params.seriesIndex].pieData.startRatio;
-                let endRatio = that.option.series[params.seriesIndex].pieData.endRatio;
+                const isSelected = !that.option.series[params.seriesIndex].pieStatus.selected;
+                const isHovered = that.option.series[params.seriesIndex].pieStatus.hovered;
+                const k = that.option.series[params.seriesIndex].pieStatus.k;
+                const startRatio = that.option.series[params.seriesIndex].pieData.startRatio;
+                const endRatio = that.option.series[params.seriesIndex].pieData.endRatio;
                 // 如果之前选中过其他扇形，将其取消选中（对 option 更新）
                 if (selectedIndex !== '' && selectedIndex !== params.seriesIndex) {
                     that.option.series[selectedIndex].parametricEquation = that.getParametricEquation(that.option.series[

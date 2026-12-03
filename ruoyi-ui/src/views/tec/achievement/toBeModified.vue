@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="78px">
-      <el-form-item label="成果名称" prop="achievementname"  :style="{ whiteSpace: 'nowrap'}">
+      <el-form-item label="成果名称" prop="achievementname" :style="{ whiteSpace: 'nowrap'}">
         <el-input
           v-model="queryParams.achievementname"
           placeholder="请输入科技成果名称"
@@ -31,7 +31,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="技术成熟度" prop="technologylevel" :style="{ whiteSpace: 'nowrap'}" >
-        <el-select  v-model="queryParams.technologylevel" placeholder="请选择技术成熟度" clearable size="small" class="w1">
+        <el-select v-model="queryParams.technologylevel" placeholder="请选择技术成熟度" clearable size="small" class="w1">
           <el-option
             v-for="dict in dict.type.technology_level"
             :key="dict.value"
@@ -56,7 +56,7 @@
       </el-form-item>
     </el-form>
 
-    <el-table v-loading="loading" :data="tecachievementList" @selection-change="handleSelectionChange"  >
+    <el-table v-loading="loading" :data="tecachievementList" @selection-change="handleSelectionChange" >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="成果名称" align="center" prop="achievementname" />
       <el-table-column label="所属领域" align="center" prop="fieldDeatil" width="90">
@@ -80,7 +80,7 @@
           <dict-tag :options="dict.type.cutting_edge" :value="scope.row.advancementleve"/>
         </template>
       </el-table-column>
-      <el-table-column prop="introduction" label="成果介绍" align="center" width="150"  :show-overflow-tooltip="true" >
+      <el-table-column prop="introduction" label="成果介绍" align="center" width="150" :show-overflow-tooltip="true" >
       </el-table-column>
       <el-table-column prop="intellectualproperty" label="知识产权" align="center" :show-overflow-tooltip="true">
       </el-table-column>
@@ -88,7 +88,7 @@
       <el-table-column label="邮箱" align="center" prop="email" />
       <el-table-column label="联系电话" align="center" prop="phone" />
       <el-table-column label="通讯地址" align="center" prop="address" />
-      <el-table-column prop="award" label="获奖情况" align="center"  :show-overflow-tooltip="true">
+      <el-table-column prop="award" label="获奖情况" align="center" :show-overflow-tooltip="true">
       </el-table-column>
       <el-table-column prop="benefit" label="效益分析" align="center" :show-overflow-tooltip="true">
       </el-table-column>
@@ -303,7 +303,6 @@ export default {
       this.ids = selection.map(item => item.achievementid)
       this.single = selection.length!==1
       this.multiple = !selection.length
-
     },
     /** 新增按钮操作 */
     handleAdd() {
@@ -324,8 +323,6 @@ export default {
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          this.form.field = this.form.field
-          this.form.way = this.form.way;
           if (this.form.achievementid != null) {
             updateTecachievement(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
@@ -345,8 +342,7 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       console.log(row)
-      this.$modal.confirm('是否确认删除本条待修改项？').then
-      (() => Promise.all([delTecachievement(row.achievementid),delTecteam(row.teamId)])).then(() => {
+      this.$modal.confirm('是否确认删除本条待修改项？').then(() => Promise.all([delTecachievement(row.achievementid),delTecteam(row.teamId)])).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
@@ -373,7 +369,7 @@ export default {
         'M+': date.getMinutes().toString(), // 分
         'S+': date.getSeconds().toString() // 秒
       }
-      for (let k in opt) {
+      for (const k in opt) {
         ret = new RegExp('(' + k + ')').exec(fmt)
         if (ret) {
           fmt = fmt.replace(

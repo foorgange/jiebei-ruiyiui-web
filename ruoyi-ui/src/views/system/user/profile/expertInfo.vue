@@ -1,11 +1,11 @@
 <template>
   <div class="app-container">
-    <el-form  :disabled="isdisabledFn" :rules="rules" v-loading="loading" label-width="100px" ref="projectExpert"
+    <el-form :disabled="isdisabledFn" :rules="rules" v-loading="loading" label-width="100px" ref="projectExpert"
               :model="projectExpert">
       <el-row :gutter="20">
         <el-col :span="6" :xs="24">
           <el-form-item label="地区" prop="area">
-            <el-select  v-model="projectExpert.area" placeholder="">
+            <el-select v-model="projectExpert.area" placeholder="">
               <el-option
                 v-for="dict in dict.type.area"
                 :key="dict.value"
@@ -209,7 +209,7 @@ import {listMajor} from "@/api/expert/major";
 import {provinceAndCityData, CodeToText} from "element-china-area-data";
 
 export default {
-  name: "expertInfo",
+  name: "ExpertInfo",
   props: {
     expertInfo: {
       type: Object
@@ -268,12 +268,12 @@ export default {
   },
   methods: {
     x(status){
-      if(status == 1){//审核通过
+      if(status == 1){ //审核通过
         this.isdisabledFn = true,
         this.input = false;
         this.cinput = false;
         this.mes = "恭喜您审核通过"
-      }else if(status == 2){//审核驳回
+      }else if(status == 2){ //审核驳回
         this.isdisabledFn = false,
         this.input = false;
         this.cinput = true;
@@ -284,19 +284,17 @@ export default {
               this.mes = "非常抱歉审核被驳回，原因："+response+"，请更正后重新提交审核！"
             }
           });
-      }
-      else if (status == 0){//待审核
+      } else if (status == 0){ //待审核
         this.isdisabledFn = true;
         this.input = false;
         this.cinput = false;
         this.mes = "审核中，请耐心等待"
-      }
-      else if (status == null | status == ''){//未提交
+      } else if (status == null | status == ''){ //未提交
         this.isdisabledFn = false,
         this.input = true;
         this.cinput = false;
         this.mes = "请补全信息并提交审核"
-      }else{//系统错误
+      }else{ //系统错误
         this.input = false;
         this.cinput = false;
         this.mes = "系统错误，请联系管理员"
@@ -313,7 +311,7 @@ export default {
       this.getTitleList();
     },
     getProjectExperts() {
-      let uid = Number(this.uid)
+      const uid = Number(this.uid)
       this.loading = true;
       getMyInfo().then(response => {
         if (response.data != null) {
@@ -370,7 +368,7 @@ export default {
                 }
               }, this.getList());
             }
-          }).then(()=>{
+          }).then(() => {
             // this.$router.go(0);
           });
         }

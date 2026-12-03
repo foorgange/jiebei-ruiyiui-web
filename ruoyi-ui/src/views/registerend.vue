@@ -101,8 +101,8 @@ export default {
           {
             trigger: "blur",
             validator:(rule, value, callback) => {
-              let passwordReg =  /^(?![a-zA-Z]+$)(?![A-Z0-9]+$)(?![A-Z\W_!@#$%^&*`~()-+=]+$)(?![a-z0-9]+$)(?![a-z\W_!@#$%^&*`~()-+=]+$)(?![0-9\W_!@#$%^&*`~()-+=]+$)[a-zA-Z0-9\W_!@#$%^&*`~()-+=]{6,20}$/
-              let valid = passwordReg.test(this.registerForm.password.trim())
+              const passwordReg =  /^(?![a-zA-Z]+$)(?![A-Z0-9]+$)(?![A-Z\W_!@#$%^&*`~()-+=]+$)(?![a-z0-9]+$)(?![a-z\W_!@#$%^&*`~()-+=]+$)(?![0-9\W_!@#$%^&*`~()-+=]+$)[a-zA-Z0-9\W_!@#$%^&*`~()-+=]{6,20}$/
+              const valid = passwordReg.test(this.registerForm.password.trim())
               if (valid != true) {
                 callback(new Error("用户密码必须包含大小写字母，符号，数字中的三种"));
               } else {
@@ -127,7 +127,7 @@ export default {
   },
   methods: {
     getHello(){
-      let username = this.userName;
+      const username = this.userName;
       this.$alert("<font color='red'>尊敬的"+username+"专家，请完成您的账号注册！</font>", '系统提示', {
         dangerouslyUseHTMLString: true
       })
@@ -147,7 +147,7 @@ export default {
           this.loading = true;
           this.registerForm.nickName = this.userName;
           register(this.registerForm).then(res => {
-            let name = this.userName;
+            const name = this.userName;
             const username = this.registerForm.username;
             this.$store.commit('del_token');
             this.$alert("<font color='red'>恭喜"+name+"专家，您的账号 "+username+" 注册成功！</font>", '系统提示', {

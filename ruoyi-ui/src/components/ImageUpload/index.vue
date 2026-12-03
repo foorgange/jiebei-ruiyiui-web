@@ -18,7 +18,7 @@
     >
       <i class="el-icon-plus"></i>
     </el-upload>
-    
+
     <!-- 上传提示 -->
     <div class="el-upload__tip" slot="tip" v-if="showTip">
       请上传
@@ -172,7 +172,7 @@ export default {
     listToString(list, separator) {
       let strs = "";
       separator = separator || ",";
-      for (let i in list) {
+      for (const i in list) {
         strs += list[i].url.replace(this.baseUrl, "") + separator;
       }
       return strs != '' ? strs.substr(0, strs.length - 1) : '';

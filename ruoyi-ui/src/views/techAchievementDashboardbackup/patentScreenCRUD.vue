@@ -599,7 +599,6 @@ export default {
         ...item,
         index: index + 1,
       }));
-
     },
 
 

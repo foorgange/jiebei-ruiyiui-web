@@ -134,7 +134,7 @@ export default {
       },
     };
   },
-  name: "vcrontab",
+  name: "Vcrontab",
   props: ["expression", "hideComponent"],
   methods: {
     shouldHide(key) {
@@ -144,10 +144,10 @@ export default {
     resolveExp() {
       // 反解析 表达式
       if (this.expression) {
-        let arr = this.expression.split(" ");
+        const arr = this.expression.split(" ");
         if (arr.length >= 6) {
           //6 位以上是合法表达式
-          let obj = {
+          const obj = {
             second: arr[0],
             min: arr[1],
             hour: arr[2],
@@ -159,7 +159,7 @@ export default {
           this.crontabValueObj = {
             ...obj,
           };
-          for (let i in obj) {
+          for (const i in obj) {
             if (obj[i]) this.changeRadio(i, obj[i]);
           }
         }
@@ -183,9 +183,9 @@ export default {
     },
     // 赋值到组件
     changeRadio(name, value) {
-      let arr = ["second", "min", "hour", "month"],
-        refName = "cron" + name,
-        insValue;
+      const arr = ["second", "min", "hour", "month"];
+        const refName = "cron" + name;
+        let insValue;
 
       if (!this.$refs[refName]) return;
 
@@ -193,14 +193,14 @@ export default {
         if (value === "*") {
           insValue = 1;
         } else if (value.indexOf("-") > -1) {
-          let indexArr = value.split("-");
+          const indexArr = value.split("-");
           isNaN(indexArr[0])
             ? (this.$refs[refName].cycle01 = 0)
             : (this.$refs[refName].cycle01 = indexArr[0]);
           this.$refs[refName].cycle02 = indexArr[1];
           insValue = 2;
         } else if (value.indexOf("/") > -1) {
-          let indexArr = value.split("/");
+          const indexArr = value.split("/");
           isNaN(indexArr[0])
             ? (this.$refs[refName].average01 = 0)
             : (this.$refs[refName].average01 = indexArr[0]);
@@ -216,21 +216,21 @@ export default {
         } else if (value == "?") {
           insValue = 2;
         } else if (value.indexOf("-") > -1) {
-          let indexArr = value.split("-");
+          const indexArr = value.split("-");
           isNaN(indexArr[0])
             ? (this.$refs[refName].cycle01 = 0)
             : (this.$refs[refName].cycle01 = indexArr[0]);
           this.$refs[refName].cycle02 = indexArr[1];
           insValue = 3;
         } else if (value.indexOf("/") > -1) {
-          let indexArr = value.split("/");
+          const indexArr = value.split("/");
           isNaN(indexArr[0])
             ? (this.$refs[refName].average01 = 0)
             : (this.$refs[refName].average01 = indexArr[0]);
           this.$refs[refName].average02 = indexArr[1];
           insValue = 4;
         } else if (value.indexOf("W") > -1) {
-          let indexArr = value.split("W");
+          const indexArr = value.split("W");
           isNaN(indexArr[0])
             ? (this.$refs[refName].workday = 0)
             : (this.$refs[refName].workday = indexArr[0]);
@@ -247,21 +247,21 @@ export default {
         } else if (value == "?") {
           insValue = 2;
         } else if (value.indexOf("-") > -1) {
-          let indexArr = value.split("-");
+          const indexArr = value.split("-");
           isNaN(indexArr[0])
             ? (this.$refs[refName].cycle01 = 0)
             : (this.$refs[refName].cycle01 = indexArr[0]);
           this.$refs[refName].cycle02 = indexArr[1];
           insValue = 3;
         } else if (value.indexOf("#") > -1) {
-          let indexArr = value.split("#");
+          const indexArr = value.split("#");
           isNaN(indexArr[0])
             ? (this.$refs[refName].average01 = 1)
             : (this.$refs[refName].average01 = indexArr[0]);
           this.$refs[refName].average02 = indexArr[1];
           insValue = 4;
         } else if (value.indexOf("L") > -1) {
-          let indexArr = value.split("L");
+          const indexArr = value.split("L");
           isNaN(indexArr[0])
             ? (this.$refs[refName].weekday = 1)
             : (this.$refs[refName].weekday = indexArr[0]);
@@ -318,15 +318,15 @@ export default {
         week: "?",
         year: "",
       };
-      for (let j in this.crontabValueObj) {
+      for (const j in this.crontabValueObj) {
         this.changeRadio(j, this.crontabValueObj[j]);
       }
     },
   },
   computed: {
     crontabValueString: function() {
-      let obj = this.crontabValueObj;
-      let str =
+      const obj = this.crontabValueObj;
+      const str =
         obj.second +
         " " +
         obj.min +

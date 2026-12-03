@@ -271,7 +271,7 @@
         {{ fieldAnalysisDescription }}
       </div>
 
-      <el-table :data="fieldPercentageList"  style="margin-top: 20px;">
+      <el-table :data="fieldPercentageList" style="margin-top: 20px;">
         <el-table-column prop="field" label="领域名称"></el-table-column>
         <el-table-column prop="percentage" label="占比"></el-table-column>
       </el-table>
@@ -359,8 +359,8 @@ export default {
       ipcInventorData: [], //
       //发明人申请日期趋势
       inventorName: '王军',
-      countByYearData: [], // 使用 countByYearData 
-      countByYearChartInstance: null, // 使用 countByYearChartInstance 
+      countByYearData: [], // 使用 countByYearData
+      countByYearChartInstance: null, // 使用 countByYearChartInstance
       //申请日期
       myChartInstance: null, // 更改chart为myChartInstance
       selectedYear: '2024', // 默认选中2024年
@@ -538,7 +538,6 @@ export default {
             this.maturityAnalysisDescription = res.description || '暂无描述';
             this.maturityTotal = total;
             this.maturityProportions = proportions;
-
           } catch (error) {
             console.error("获取技术成熟度分析数据失败:", error);
             this.maturityAnalysisDescription = "无法加载技术成熟度分析数据，请稍后再试。";
@@ -558,7 +557,6 @@ export default {
             this.advancementTotal = res.totalProjects || 0;
             this.advancementValidProjects = res.validProjects || 0;
             this.advancementUndefinedProjects = res.undefinedProjects || 0;
-
           } catch (error) {
             console.error("获取技术先进度分析数据失败:", error);
             this.advancementAnalysisDescription = "无法加载技术先进度分析数据，请稍后再试。";
@@ -576,7 +574,6 @@ export default {
 
             this.fieldAnalysisDescription = res.description || '';
             this.fieldPercentageList = res.percentages || [];
-
           } catch (error) {
             console.error("获取领域分析失败:", error);
             this.fieldAnalysisDescription = "无法加载领域分析数据，请稍后再试。";
@@ -635,14 +632,10 @@ export default {
 
     //发明人ipc
     updateIpcCategoryChart() {
-
-
       if (!this.ipcInventorChartInstance) {
         if (this.$refs.ipcCategoryChart) {
           this.ipcInventorChartInstance = echarts.init(this.$refs.ipcCategoryChart);
-
         } else {
-
           return;
         }
       }
@@ -652,7 +645,6 @@ export default {
 
       // 数据合法性校验
       if (!Array.isArray(data)) {
-
         return;
       }
 
@@ -710,7 +702,6 @@ export default {
 
       // 设置图表选项
       this.ipcInventorChartInstance.setOption(option, true); // 强制刷新
-
     },
 
     //发明人申请日期趋势
@@ -744,7 +735,6 @@ export default {
         this.renderCountByYearChart();
         this.updateIpcCategoryChart();
         this.renderInventorPatentNameScroll();
-
       } catch (error) {
         console.error("❌ 请求过程中发生错误：", error);
         this.$message.error('获取数据失败，请稍后再试');
@@ -1089,7 +1079,7 @@ export default {
             formatter: function (value) {
               const len = value.length;
               const rowNum = 4; // 每行显示几个字
-              let rows = Math.ceil(len / rowNum);
+              const rows = Math.ceil(len / rowNum);
               let str = '';
               for (let i = 0; i < rows; i++) {
                 str += value.substring(i * rowNum, (i + 1) * rowNum) + '\n';

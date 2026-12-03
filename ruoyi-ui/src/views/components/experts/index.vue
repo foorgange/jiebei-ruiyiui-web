@@ -4,7 +4,7 @@
     <button @click="logopen=true">按钮</button>
 
     <el-dialog :title="title" :visible.sync="open" width="800px" append-to-body>
-      <expert-info :expertForm="form" :isExamine="isExamine" :title="title" :dataLists="getDataLists"/>
+      <expert-info :expert-form="form" :is-examine="isExamine" :title="title" :data-lists="getDataLists"/>
 
     </el-dialog>
 
@@ -32,7 +32,7 @@ import {listPosition} from "@/api/expert/position";
 import {listTitle} from "@/api/expert/title";
 
 export default {
-  name: "index",
+  name: "Index",
   dicts: ['user_status', 'expert_star', 'expert_property', 'area', 'education'],
   components: {
     'expert-info': ExpertInfo
@@ -142,7 +142,7 @@ export default {
   },
   computed:{
     getDataLists() {
-      let lists = {
+      const lists = {
         positionList: this.positionList,
         // 职称管理表格数据
         titleList: this.titleList,

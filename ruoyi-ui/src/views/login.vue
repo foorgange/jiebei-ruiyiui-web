@@ -169,7 +169,6 @@ export default {
       });
     },
     goToResetPassword() {
-
       // 在这里进行跳转到修改密码页面的操作
       // 可以使用Vue Router进行页面跳转
       this.$router.replace('/resetPwd').catch(err => console.log(err));

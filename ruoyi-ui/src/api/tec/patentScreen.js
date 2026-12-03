@@ -146,7 +146,7 @@ export function updatePatent(year, updates) {
 
 /**
  * 定义更新专利字段的 API 方法
- * 
+ *
  * @param {Object} params - 请求参数对象
  * @param {number} params.id - 主键 ID
  * @param {string} [params.field] - 要更新的字段名（如 NumberOne、NumberTwo）

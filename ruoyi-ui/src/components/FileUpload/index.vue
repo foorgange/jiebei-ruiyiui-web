@@ -157,7 +157,7 @@ export default {
     listToString(list, separator) {
       let strs = "";
       separator = separator || ",";
-      for (let i in list) {
+      for (const i in list) {
         strs += list[i].url + separator;
       }
       return strs != '' ? strs.substr(0, strs.length - 1) : '';

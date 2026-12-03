@@ -170,7 +170,7 @@
           </a>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-piName="small-padding fixed-width">
+      <el-table-column label="操作" align="center" class-pi-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -488,15 +488,15 @@ export default {
       // 禁用提交按钮
       this.disabled1 = true;
       //照片上传
-      let pifile = [];
+      const pifile = [];
       for (var i = 0; i < this.pifileList.length; i++) {
         pifile.push((this.pifileList[i] || {}).raw)
       }
       //处理文件
       const piformData = new FormData();
       if (pifile.length !== 0) {
-        for (var i = 0; i < pifile.length; i++) {
-          piformData.append('avatarfile', pifile[i]);
+        for (const file of pifile) {
+          piformData.append('avatarfile', file);
         }
         await uploadFiles(piformData).then(res => {
           console.log('uploadFile---res', res)

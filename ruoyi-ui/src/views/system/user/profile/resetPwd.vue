@@ -71,7 +71,8 @@ export default {
           { required: true, validator: equalToPassword, trigger: "blur" }
         ]
       }
-    };  },
+    };
+},
 
   methods: {
     // getPublicKey() {

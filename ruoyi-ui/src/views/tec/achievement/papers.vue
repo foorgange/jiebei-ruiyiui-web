@@ -206,8 +206,6 @@ export default {
                 eiSci: '', // EI/SCI
                 remarks: '', // 备注信息，例如中科院分区或CCF等级
                 instituteOfSupervisor: '', // 导师所属的研究机构
-                volumeIssuePages: '',
-                remarks: '',
 
 
             },

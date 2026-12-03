@@ -251,7 +251,7 @@
       <div>
         <el-form-item label="效益分析" prop="benefit" class="a1">
           <el-input v-model="form.benefit" placeholder="请输入效益分析，不超过1000字，提示:包含社会效益和经济效益。没有填无(请避免内容含有特殊字符)"
-                    class="a2"  type="textarea" :rows="6" @input="change($event)" style="width: 1000px" :input-style="{borderColor:benefitLength>=1000?'red':''}"/>
+                    class="a2" type="textarea" :rows="6" @input="change($event)" style="width: 1000px" :input-style="{borderColor:benefitLength>=1000?'red':''}"/>
           <span class="gray"> 字数限制:<span :style="{color:benefitLength>=1000?'red':''}">{{benefitLength}}</span>/1000</span>
         </el-form-item>
       </div>
@@ -487,7 +487,7 @@
     </el-form>
 
     <!--纵向课题新增form-->
-    <el-dialog :autoUpload="false" title="新增课题" :visible.sync="openTopic" width="500px" append-to-body
+    <el-dialog :auto-upload="false" title="新增课题" :visible.sync="openTopic" width="500px" append-to-body
                :close-on-click-modal="false">
       <el-form v-model="topicTable" prop="topicCode">
         <el-form-item label="课题大类" prop="topicCategory" style="margin-left: 17px">
@@ -506,7 +506,7 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item  v-if="natural" label="课题子类" prop="naturalSciences" style="margin-left: 17px">
+        <el-form-item v-if="natural" label="课题子类" prop="naturalSciences" style="margin-left: 17px">
           <template #label>
             <span style="color: rgba(255, 73, 73, 0);">*</span> 课题子类
           </template>
@@ -564,7 +564,7 @@
     </el-dialog>
 
     <!--纵向课题修改form-->
-    <el-dialog :autoUpload="false" title="修改课题" :visible.sync="openUpdateTopic" width="500px" append-to-body
+    <el-dialog :auto-upload="false" title="修改课题" :visible.sync="openUpdateTopic" width="500px" append-to-body
                :close-on-click-modal="false">
       <el-form v-model="topicUpdateTable" prop="topicCode">
         <el-form-item label="课题大类" prop="topicCategory" style="margin-left: 17px">
@@ -583,7 +583,7 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item  v-if="natural" label="具体项目" prop="naturalSciences" style="margin-left: 17px">
+        <el-form-item v-if="natural" label="具体项目" prop="naturalSciences" style="margin-left: 17px">
           <template #label>
             <span style="color: rgba(255, 73, 73, 0);">*</span> 具体项目
           </template>
@@ -634,7 +634,7 @@
     </el-dialog>
 
     <!--团队成员新增form-->
-    <el-dialog :autoUpload="false" title="新增团队成员" :visible.sync="openTeamForm" width="500px" append-to-body
+    <el-dialog :auto-upload="false" title="新增团队成员" :visible.sync="openTeamForm" width="500px" append-to-body
                :close-on-click-modal="false">
       <el-form v-model="teamTable" prop="teamName" >
         <el-form-item label="工号" style="margin-left: 30px">
@@ -642,7 +642,7 @@
             <span style="color: rgba(255, 73, 73,1);">*</span> 工号
           </template>
           <el-input placeholder="请输入工号" v-model="teamTable.teamStaffId"
-                    clearable  :style="{width: '61.5%'}" class="a8"/>
+                    clearable :style="{width: '61.5%'}" class="a8"/>
         </el-form-item>
 
         <el-form-item label="姓名" style="margin-left: 30px">
@@ -727,7 +727,7 @@
     </el-dialog>
 
     <!--团队成员修改form-->
-    <el-dialog :autoUpload="false" title="修改团队成员" :visible.sync="openUpdateTeamForm" width="500px" append-to-body
+    <el-dialog :auto-upload="false" title="修改团队成员" :visible.sync="openUpdateTeamForm" width="500px" append-to-body
                :close-on-click-modal="false">
       <el-form v-model="teamUpdateTable" prop="teamName">
         <el-form-item label="工号" style="margin-left: 30px">
@@ -735,7 +735,7 @@
             <span style="color: rgba(255, 73, 73,1);">*</span> 工号
           </template>
           <el-input placeholder="请输入工号" v-model="teamUpdateTable.teamStaffId"
-                    clearable  :style="{width: '61.5%'}" class="a8"/>
+                    clearable :style="{width: '61.5%'}" class="a8"/>
         </el-form-item>
 
         <el-form-item label="姓名" style="margin-left: 30px">
@@ -1288,7 +1288,7 @@ export default {
 
     // 删除团队成员
     handleDeleteTeamUser(scope) {
-      let index = scope.$index;
+      const index = scope.$index;
       // 弹窗确认删除
       MessageBox.confirm('确定要删除该团队用户吗？', '提示', {
         confirmButtonText: '确定',
@@ -1341,7 +1341,7 @@ export default {
 
     // 删除课题
     handleDeleteTopic(scope) {
-      let index = scope.$index;
+      const index = scope.$index;
       // 弹窗确认删除
       MessageBox.confirm('确定要删除该课题吗？', '提示', {
         confirmButtonText: '确定',
@@ -1400,7 +1400,7 @@ export default {
         this.tecpi.piInformation = '';
         this.tecpi.piId = '';
       }
-      let getSelectOneQueryParams = {
+      const getSelectOneQueryParams = {
         piCollege: data
       }
       listTecpi(getSelectOneQueryParams).then(response => {

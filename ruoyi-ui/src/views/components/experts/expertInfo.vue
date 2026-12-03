@@ -487,7 +487,7 @@ export default {
   },
   methods:{
     getCityName(cityId){
-      let provinceId = cityId.toString().slice(0,2) + '0000';
+      const provinceId = cityId.toString().slice(0,2) + '0000';
       return CodeToText[provinceId] + ' / ' + CodeToText[cityId];
     },
     handleChange(value) {

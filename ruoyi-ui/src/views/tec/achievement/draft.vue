@@ -11,7 +11,7 @@
           class="w1"
         />
       </el-form-item>
-      <el-form-item label="所属学院" prop="college"  >
+      <el-form-item label="所属学院" prop="college" >
         <el-select v-model="queryParams.college" placeholder="请选择所属学院" clearable size="small" class="w1">
           <el-option
                      v-for="dict in dict.type.school_xy"
@@ -22,7 +22,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="成果类型" prop="typesresults">
-        <el-select v-model="queryParams.typesresults" placeholder="请选择成果类型" clearable size="small"  class="w1">
+        <el-select v-model="queryParams.typesresults" placeholder="请选择成果类型" clearable size="small" class="w1">
           <el-option
             v-for="dict in dict.type.type_achievement"
             :key="dict.value"
@@ -32,7 +32,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="技术成熟度" prop="technologylevel" :style="{ whiteSpace: 'nowrap'}" >
-        <el-select   v-model="queryParams.technologylevel" placeholder="请选择技术成熟度" clearable size="small" class="w1">
+        <el-select v-model="queryParams.technologylevel" placeholder="请选择技术成熟度" clearable size="small" class="w1">
           <el-option
             v-for="dict in dict.type.technology_level"
             :key="dict.value"
@@ -71,7 +71,7 @@
       </el-col>
     </el-row>
 
-    <el-table v-loading="loading" :data="tecachievementList" @selection-change="handleSelectionChange"  >
+    <el-table v-loading="loading" :data="tecachievementList" @selection-change="handleSelectionChange" >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="成果名称" align="center" prop="achievementname" />
       <el-table-column label="所属领域" align="center" prop="fieldDeatil"/>
@@ -98,7 +98,7 @@
       <el-table-column label="邮箱" align="center" prop="email" />
       <el-table-column label="联系电话" align="center" prop="phone" />
       <el-table-column label="通讯地址" align="center" prop="address" />
-      <el-table-column prop="award" label="获奖情况" align="center"  :show-overflow-tooltip="true" />
+      <el-table-column prop="award" label="获奖情况" align="center" :show-overflow-tooltip="true" />
       <el-table-column prop="benefit" label="效益分析" align="center" :show-overflow-tooltip="true"/>
       <el-table-column label="研究背景与基础" align="center" prop="background" :show-overflow-tooltip="true" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -273,15 +273,20 @@ export default {
       this.tecachievementVO.status = 1;
       console.log('this.tecachievementVO---', this.tecachievementVO)
       if(this.queryParams.achievementname!=null){
-      this.tecachievementVO.achievementname=this.queryParams.achievementname;}
+      this.tecachievementVO.achievementname=this.queryParams.achievementname;
+}
       if(this.queryParams.college!=null){
-      this.tecachievementVO.college=this.queryParams.college;}
+      this.tecachievementVO.college=this.queryParams.college;
+}
       if(this.queryParams.typesresults!=null){
-      this.tecachievementVO.typesresults=this.queryParams.typesresults;}
+      this.tecachievementVO.typesresults=this.queryParams.typesresults;
+}
       if(this.queryParams.technologylevel!=null){
-      this.tecachievementVO.technologylevel=this.queryParams.technologylevel;}
+      this.tecachievementVO.technologylevel=this.queryParams.technologylevel;
+}
       if(this.queryParams.advancementleve!=null){
-      this.tecachievementVO.advancementleve=this.queryParams.advancementleve;}
+      this.tecachievementVO.advancementleve=this.queryParams.advancementleve;
+}
       getListByTecachievementVO(this.tecachievementVO).then(response => {
         this.tecachievementList = response.rows;
         console.log('新',this.tecachievementList)
@@ -335,7 +340,6 @@ export default {
       this.ids = selection.map(item => item.achievementid)
       this.single = selection.length!==1
       this.multiple = !selection.length
-
     },
     /** 新增按钮操作 */
     handleAdd() {
@@ -356,8 +360,6 @@ export default {
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
-          this.form.field = this.form.field
-          this.form.way = this.form.way;
           if (this.form.achievementid != null) {
             updateTecachievement(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
@@ -377,8 +379,7 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       console.log(row)
-      this.$modal.confirm('是否确认删除本条草稿？').then
-      (() => Promise.all([delTecachievement(row.achievementid),delTecteam(row.teamId)])).then(() => {
+      this.$modal.confirm('是否确认删除本条草稿？').then(() => Promise.all([delTecachievement(row.achievementid),delTecteam(row.teamId)])).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});

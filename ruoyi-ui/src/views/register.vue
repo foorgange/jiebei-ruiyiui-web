@@ -154,7 +154,7 @@ export default {
               }).catch(() => {
               });
             } else if (res["103"] == "通行成功") {
-              let username = this.passCode.userName;
+              const username = this.passCode.userName;
               // 将通过密钥保存到vuex中
               this.$store.commit('set_uucode', this.passCode.passCodeValue);
               this.$store.commit('set_username', this.passCode.userName);

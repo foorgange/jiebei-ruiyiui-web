@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="成果名称" prop="achievementname"  :style="{ whiteSpace: 'nowrap'}">
+      <el-form-item label="成果名称" prop="achievementname" :style="{ whiteSpace: 'nowrap'}">
         <el-input
           v-model="queryParams.achievementname"
           placeholder="请输入科技成果名称"
@@ -30,7 +30,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="技术成熟度" prop="technologylevel" :style="{ whiteSpace: 'nowrap'}" >
-        <el-select  v-model="queryParams.technologylevel" placeholder="请选择技术成熟度" clearable size="small"   class="a1"  >
+        <el-select v-model="queryParams.technologylevel" placeholder="请选择技术成熟度" clearable size="small" class="a1" >
           <el-option
             v-for="dict in dict.type.technology_level"
             :key="dict.value"
@@ -56,10 +56,10 @@
       </el-form-item>
     </el-form>
 
-    <el-table v-loading="loading" :data="tecachievementList" @selection-change="handleSelectionChange"  >
+    <el-table v-loading="loading" :data="tecachievementList" @selection-change="handleSelectionChange" >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="成果名称" align="center" prop="achievementname" />
-      <el-table-column label="所属领域" align="center" prop="fieldDeatil" width="90" :show-overflow-tooltip="true"  >
+      <el-table-column label="所属领域" align="center" prop="fieldDeatil" width="90" :show-overflow-tooltip="true" >
       </el-table-column>
 
       <el-table-column label="所属学院" align="center" prop="college" >
@@ -70,7 +70,7 @@
       <el-table-column label="合作方式" align="center" prop="wayDeatil" >
 
       </el-table-column>
-      <el-table-column label="成果类型" align="center" prop="typesresultsDeatil" width="120"  :show-overflow-tooltip="true">
+      <el-table-column label="成果类型" align="center" prop="typesresultsDeatil" width="120" :show-overflow-tooltip="true">
 
       </el-table-column>
       <el-table-column label="技术成熟度" align="center" prop="technologylevel" width="100">
@@ -83,7 +83,7 @@
           <dict-tag :options="dict.type.cutting_edge" :value="scope.row.advancementleve"/>
         </template>
       </el-table-column>
-      <el-table-column prop="introduction" label="成果介绍" align="center" width="150"  :show-overflow-tooltip="true" >
+      <el-table-column prop="introduction" label="成果介绍" align="center" width="150" :show-overflow-tooltip="true" >
 
       </el-table-column>
       <el-table-column prop="intellectualproperty" label="知识产权" align="center" :show-overflow-tooltip="true">
@@ -92,8 +92,8 @@
       <el-table-column label="联系人" align="center" prop="contactname" />
       <el-table-column label="邮箱" align="center" prop="email" />
       <el-table-column label="联系电话" align="center" prop="phone" />
-      <el-table-column label="通讯地址" align="center" prop="address"  :show-overflow-tooltip="true"/>
-      <el-table-column prop="award" label="获奖情况" align="center"  :show-overflow-tooltip="true">
+      <el-table-column label="通讯地址" align="center" prop="address" :show-overflow-tooltip="true"/>
+      <el-table-column prop="award" label="获奖情况" align="center" :show-overflow-tooltip="true">
 
       </el-table-column>
       <el-table-column prop="benefit" label="效益分析" align="center" :show-overflow-tooltip="true">

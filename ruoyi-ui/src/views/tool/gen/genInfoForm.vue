@@ -250,7 +250,7 @@ export default {
     },
     menus: {
       type: Array,
-      default: []
+      default: () => []
     },
     linkTreeList: {
       type: Array,
